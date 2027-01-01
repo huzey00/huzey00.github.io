@@ -596,7 +596,7 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
         <button class="btn" id="ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Add to my calendar</button>
       </div>
       <p class="note" id="note" role="status"></p>
-      <p class="hint">Your own dates stay on this phone. The calendar file adds each one with a reminder at 9 PM the evening before.</p>
+      <p class="hint">Your own dates stay on this phone. The calendar file adds each one with a reminder at 9 PM the evening before, plus a reminder to log your day every evening at 9 PM.</p>
     </div>
   </section>
   </div>
@@ -1080,8 +1080,14 @@ $("ics").addEventListener("click", async () => {
       "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(it.name) + " is tomorrow", "TRIGGER:-PT3H", "END:VALARM",
       "END:VEVENT"].filter(Boolean).join("\r\n");
   });
+  { const d0 = new Date(); d0.setHours(0, 0, 0, 0); if (d0.getFullYear() < 2027) d0.setFullYear(2027, 0, 1);
+    ev.push(["BEGIN:VEVENT", "UID:" + "lacey" + "2027-logday@planner", "DTSTAMP:" + stamp,
+      "DTSTART:" + icsDate(d0) + "T210000", "DTEND:" + icsDate(d0) + "T211000", "SUMMARY:Log your day",
+      "DESCRIPTION:Tick your habits and do your check-in on your 2027 page.", "RRULE:FREQ=DAILY;UNTIL=20271231T235900",
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Log your day", "TRIGGER:PT0M", "END:VALARM",
+      "END:VEVENT"].join("\r\n")); }
   const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Lacey 2027//Planner//EN", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].join("\r\n");
-  const done = "Open the file and choose Add All to put " + list.length + (list.length === 1 ? " date" : " dates") + " in your calendar.";
+  const done = "Open the file and choose Add All to put " + list.length + (list.length === 1 ? " date" : " dates") + " and a daily 9 PM reminder to log your day in your calendar.";
   if (dlcap) {
     try { await dlcap.save({filename: "lacey-2027-dates.ics", data: body}); $("note").textContent = done; }
     catch (e) { $("note").textContent = "The calendar file wasn't saved. Try again."; }
