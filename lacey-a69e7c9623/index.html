@@ -296,13 +296,81 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
 @keyframes foam{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-6px);opacity:.9}}
 .sway{transform-origin:812px 520px;animation:sway 9s ease-in-out infinite alternate}
 @keyframes sway{to{transform:rotate(1.2deg)}}
+
+/* ---------- app layout (after the planner video): side menu, greeting header, dashboard cards ---------- */
+.app{display:block}
+.content{min-width:0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(12,10,16,.94);border-top:1px solid var(--line)}
+.tabs .brand{display:none}
+.tab{display:grid;justify-items:center;gap:3px;min-height:54px;padding:6px 2px;border:0;border-radius:var(--r2);background:transparent;color:var(--text-faint);font-size:13px}
+.tab svg{width:24px;height:24px}
+.tab[aria-selected=true]{color:var(--text);background:var(--plum)}
+.tab:hover{color:var(--text)}
+.hero{height:420px;min-height:0;margin:10px 10px 0;border-radius:var(--r3)}
+.title{top:max(76px,calc(env(safe-area-inset-top) + 64px));bottom:auto;padding:0 20px}
+.name{font-size:clamp(34px,9vw,50px);line-height:1.05;max-width:12ch}
+.peace{font-size:clamp(78px,22vw,130px);margin-top:10px}
+.title .meme{bottom:18px;right:6px;width:min(40vw,190px)}
+.sub{margin-top:4px}
+.stats{margin:10px 10px 0;max-width:none;background:var(--surface)}
+main{padding-bottom:24px}
+footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.panel[hidden]{display:none}
+.sec:first-child{margin-top:28px}
+.sec{margin-top:48px}
+/* habit cards in a row, each its own shade */
+.habits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.habit{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;align-items:start;gap:10px;min-height:132px;padding:14px;border-radius:var(--r2);text-align:left}
+.habit .ic{width:40px;height:40px;background:rgba(244,239,230,.08);color:var(--text)}
+.habit .ck{grid-column:2;grid-row:1}
+.habit .tx{grid-column:1/-1;align-self:end;line-height:1.25}
+.habit[data-i="0"]{background:#2a1842}.habit[data-i="1"]{background:#201a3a}.habit[data-i="2"]{background:#2e1f33}.habit[data-i="3"]{background:#1d1f33}
+.habit[aria-pressed=true]{border-color:rgba(217,182,98,.55)}
+/* savings */
+.savewrap{max-width:560px}
+.savewrap .jar{width:120px}
+/* vision board */
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:6px 2px}
+.pol{margin:0;position:relative;background:#f4efe6;color:#1b1208;padding:8px 8px 0;border-radius:4px;transform:rotate(var(--r,0deg))}
+.pol .ph2{aspect-ratio:1;border-radius:2px;overflow:hidden;background:#16121d}
+.pol .ph2 svg,.pol .ph2 img{width:100%;height:100%;object-fit:cover;display:block}
+.pol p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;line-height:1.15;padding:10px 4px 12px;min-height:3.4em;color:#1b1208}
+.pol .rm{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center}
+.pol .rm i{width:26px;height:26px;border-radius:50%;background:rgba(12,10,16,.78);color:#f4efe6;display:grid;place-items:center;font-style:normal;font-size:16px;line-height:1}
+.pol.add{display:grid;place-items:center;align-content:center;gap:10px;min-height:100%;aspect-ratio:auto;background:transparent;border:1.5px dashed var(--outline);color:var(--text);padding:20px 10px;font-size:15px}
+.pol.add svg{width:28px;height:28px}
+@media(min-width:720px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:960px){
+  .app{display:grid;grid-template-columns:220px minmax(0,1fr)}
+  .tabs{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;padding:24px 14px;border-top:0;border-right:1px solid var(--line);background:var(--bg)}
+  .tabs .brand{display:block;padding:0 12px 22px}
+  .tabs .brand b{display:block;font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:500;line-height:1;color:var(--text)}
+  .tabs .brand span{font-size:15px;color:var(--text-muted)}
+  .tab{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;font-size:16px;justify-items:start}
+  .tab svg{width:22px;height:22px}
+  .hero{height:460px;margin:16px 16px 0}
+  .stats{margin:12px 16px 0;max-width:560px}
+  main{padding:0 16px 24px}
+  footer{padding-bottom:48px}
+  .habits{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .two .habits{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.meme{transform:none;transition:opacity .3s linear!important}}
 </style>
 </head>
 <body>
+<div class="app">
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <div class="brand"><b>2027</b><span>Lacey</span></div>
+  <button class="tab" role="tab" id="t-today" aria-controls="p-today" aria-selected="true" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg><span>Today</span></button>
+  <button class="tab" role="tab" id="t-progress" aria-controls="p-progress" aria-selected="false" data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></button>
+  <button class="tab" role="tab" id="t-savings" aria-controls="p-savings" aria-selected="false" data-tab="savings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10l1.5 3v8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-8z"/><path d="M8 4h8v3H8z"/><path d="M12 12v4"/></svg><span>Savings</span></button>
+  <button class="tab" role="tab" id="t-vision" aria-controls="p-vision" aria-selected="false" data-tab="vision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="1.5" transform="rotate(-6 9.5 12)"/><rect x="9" y="4" width="12" height="14" rx="1.5" transform="rotate(6 15 11)"/></svg><span>Vision</span></button>
+</nav>
+<div class="content">
 
 <header class="hero">
-  <svg class="scene" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+  <svg class="scene" viewBox="0 0 1200 900" preserveAspectRatio="xMinYMid slice">
     <defs>
       <filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
     </defs>
@@ -362,21 +430,21 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
   </div>
 
   <div class="title">
-    <h1 class="name">Lacey's 2027</h1>
+    <h1 class="name"><span id="greet">Good evening</span>, Lacey</h1>
     <p class="peace clipword" id="peacebtn" role="button" tabindex="0" aria-label="Peace. Tap to play La Peace">Peace</p>
     <audio id="lapeace" src="audio/la-peace.mp3" preload="auto"></audio>
     <img class="meme" id="lapeacepic" src="img/la-peace.webp" width="420" height="299" alt="" aria-hidden="true" decoding="async">
-    <p class="sub">Your word for the year</p>
-    <div class="stats">
+    <p class="sub">Your word for 2027</p>
+  </div>
+</header>
+<div class="stats">
       <div><b id="left">0</b><span>days left</span></div>
       <div><b id="streak">0</b><span>day streak</span></div>
       <div><b id="peacewk">–</b><span>calm this week</span></div>
     </div>
-  </div>
-</header>
 
 <main>
-
+  <div class="panel" id="p-today" role="tabpanel" aria-label="Today">
   <section class="sec" aria-label="Verse for today">
     <div class="card verse">
       <blockquote id="vtext"></blockquote>
@@ -439,7 +507,9 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
       </div>
     </div>
   </section>
+  </div>
 
+  <div class="panel" id="p-progress" role="tabpanel" aria-label="Progress" hidden>
   <section class="sec">
     <div class="head" style="display:block"><h2>My 2027 goals</h2><p class="lead">These fill in by themselves from your daily check-in and the things you let go.</p></div>
     <div class="goals" id="goals"></div>
@@ -449,8 +519,8 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
   </section>
 
   <section class="sec">
-    <div class="two">
-      <div class="card">
+    <div class="head"><h2>This month</h2><small>Habits, day by day</small></div>
+    <div class="card">
         <div class="mhead">
           <button class="arrow" id="prev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
           <h3 id="mname"></h3>
@@ -459,9 +529,27 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
         <div class="cal" id="cal"></div>
         <div class="legend"><span>Fewer</span><i style="background:rgba(217,182,98,.18)"></i><i style="background:rgba(217,182,98,.42)"></i><i style="background:#d9b662"></i><span>All four habits</span></div>
       </div>
+  </section>
 
+  <section class="sec">
+    <div class="head"><h2>My week</h2><small>Last 7 days</small></div>
+    <div class="two">
+      <div class="card" id="week"></div>
       <div class="card">
-        <div class="head" style="margin-bottom:14px"><h2 style="font-size:32px">Save a little</h2></div>
+        <p class="q" style="margin:0">My 2027 soundtrack</p>
+        <div class="tally" style="margin-top:10px"><b id="sgcount">0</b><span>songs on repeat so far this year</span></div>
+        <ul class="tracks" id="tracks"></ul>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="panel" id="p-savings" role="tabpanel" aria-label="Savings" hidden>
+  <section class="sec">
+    <div class="head" style="display:block"><h2>Savings</h2><p class="lead">Tick a week whenever you put something aside. The jar fills as the year goes on.</p></div>
+    <div class="savewrap">
+      <div class="card">
+        <div class="head" style="margin-bottom:14px"><h2 style="font-size:32px">My jar</h2></div>
         <div class="jarrow">
           <svg class="jar" viewBox="0 0 96 120" aria-hidden="true">
             <defs><clipPath id="jc"><path d="M22 30h52c6 0 10 5 10 11v62c0 8-6 13-13 13H25c-7 0-13-5-13-13V41c0-6 4-11 10-11z"/></clipPath>
@@ -479,17 +567,13 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
       </div>
     </div>
   </section>
+  </div>
 
+  <div class="panel" id="p-vision" role="tabpanel" aria-label="Vision" hidden>
   <section class="sec">
-    <div class="head"><h2>My week</h2><small>Last 7 days</small></div>
-    <div class="two">
-      <div class="card" id="week"></div>
-      <div class="card">
-        <p class="q" style="margin:0">My 2027 soundtrack</p>
-        <div class="tally" style="margin-top:10px"><b id="sgcount">0</b><span>songs on repeat so far this year</span></div>
-        <ul class="tracks" id="tracks"></ul>
-      </div>
-    </div>
+    <div class="head" style="display:block"><h2>Vision board</h2><p class="lead">What 2027 looks like for you. Add your own photos too; they stay on this phone.</p></div>
+    <div class="board" id="board"></div>
+    <input type="file" id="vpick" accept="image/*" hidden>
   </section>
 
   <section class="sec">
@@ -515,7 +599,7 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
       <p class="hint">Your own dates stay on this phone. The calendar file adds each one with a reminder at 9 PM the evening before.</p>
     </div>
   </section>
-
+  </div>
 </main>
 
 <footer>
@@ -523,6 +607,8 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
   <p class="serif">Made for you, with love</p>
   <p>Everything you tick or type here stays on this phone.<br>Add this page to your Home Screen to open it like an app.</p>
 </footer>
+</div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
 <script>
@@ -1009,6 +1095,63 @@ $("ics").addEventListener("click", async () => {
     $("note").textContent = done;
   } catch (e) { $("note").textContent = "Your browser blocked the calendar file. Try again in Safari or Chrome."; }
 });
+
+/* ---------- tabs ---------- */
+{
+  const tabs = [...document.querySelectorAll(".tab")];
+  const show = (k, focus) => {
+    tabs.forEach(t => { const on = t.dataset.tab === k; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; $("p-" + t.dataset.tab).hidden = !on; if (on && focus) t.focus(); });
+    try { localStorage.setItem(K + "tab", k); } catch (err) {}
+    if (A) A({targets: "#p-" + k + " .sec", opacity: [0, 1], translateY: [8, 0], duration: 260, delay: A.stagger(60), easing: "easeOutCubic"});
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(t.dataset.tab); if (matchMedia("(max-width: 959px)").matches) document.querySelector("main").scrollIntoView({block: "start"}); });
+    t.addEventListener("keydown", ev => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[ev.key]; if (d) { ev.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].dataset.tab, true); } });
+  });
+  let last = null; try { last = localStorage.getItem(K + "tab"); } catch (err) {}
+  tabs.forEach(t => { t.tabIndex = t.getAttribute("aria-selected") === "true" ? 0 : -1; });
+  if (last && $("p-" + last) && last !== "today") show(last);
+}
+
+/* ---------- greeting ---------- */
+{ const h = new Date().getHours(); $("greet").textContent = h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : h < 22 ? "Good evening" : "Good night"; }
+
+/* ---------- vision board ---------- */
+{
+  const ART = {
+    moon: '<rect width="100" height="100" fill="#0b0716"/><rect y="58" width="100" height="42" fill="#24143c"/><circle cx="62" cy="32" r="13" fill="#efd99a"/><g stroke="#d9b662" stroke-linecap="round" opacity=".7"><path d="M52 64h20M55 70h14M58 76h8"/></g><path d="M0 58h100" stroke="#f1dc9c" stroke-opacity=".3"/>',
+    wave: '<rect width="100" height="100" fill="#1a0f2d"/><g fill="none" stroke-linecap="round" stroke-width="2.4"><path d="M8 40c8-4 14-4 21 0s14 4 21 0 14-4 21 0 14 4 21 0" stroke="#9a78cc"/><path d="M8 56c8-2 14-2 21 0s14 2 21 0 14-2 21 0 14 2 21 0" stroke="#d9b662" stroke-opacity=".8"/><path d="M8 72h84" stroke="#f4efe6" stroke-opacity=".6"/></g>',
+    leaf: '<rect width="100" height="100" fill="#120a21"/><path d="M0 74c20-6 40-6 60 0s30 4 40 0V100H0z" fill="#24143c"/><g transform="rotate(-24 52 44)"><path d="M52 24c14 8 16 26 0 40-16-14-14-32 0-40z" fill="#d9b662"/><path d="M52 28v36" stroke="#1b1208" stroke-width="1.4"/></g><path d="M20 30q10 6 18 2" fill="none" stroke="#9a78cc" stroke-linecap="round" stroke-dasharray="2 4"/>',
+    run: '<rect width="100" height="100" fill="#160d26"/><circle cx="50" cy="62" r="20" fill="#d9b662" opacity=".9"/><rect y="62" width="100" height="38" fill="#24143c"/><path d="M50 100C46 86 40 76 30 62h8c8 14 14 24 16 38z" fill="#3a2a5c"/><path d="M50 100C54 86 60 76 70 62h-8C54 76 48 86 46 100z" fill="#2a1842"/>',
+    jar: '<rect width="100" height="100" fill="#1a0f2d"/><rect x="36" y="20" width="28" height="9" rx="3" fill="#3a2a5c"/><path d="M33 31h34c4 0 7 3 7 7v38c0 5-4 8-8 8H34c-4 0-8-3-8-8V38c0-4 3-7 7-7z" fill="none" stroke="#b3a9bf" stroke-width="1.8"/><g fill="#d9b662"><ellipse cx="42" cy="76" rx="8" ry="3.4"/><ellipse cx="58" cy="76" rx="8" ry="3.4"/><ellipse cx="50" cy="70" rx="8" ry="3.4"/><ellipse cx="44" cy="64" rx="8" ry="3.4"/></g>',
+    spark: '<rect width="100" height="100" fill="#0b0716"/><g fill="#f4efe6"><circle cx="20" cy="22" r="1"/><circle cx="80" cy="30" r="1.2"/><circle cx="30" cy="78" r="1"/><circle cx="76" cy="76" r="1"/></g><path d="M50 22l6 22 22 6-22 6-6 22-6-22-22-6 22-6z" fill="#d9b662"/>',
+    pray: '<rect width="100" height="100" fill="#120a21"/><rect x="44" y="40" width="12" height="38" rx="2" fill="#f4efe6"/><path d="M50 22c6 8 6 14 0 18-6-4-6-10 0-18z" fill="#d9b662"/><circle cx="50" cy="34" r="16" fill="#d9b662" opacity=".12"/><rect x="34" y="78" width="32" height="4" rx="2" fill="#3a2a5c"/>'
+  };
+  const CARDS = [["moon", "Peace, all year"], ["wave", "Stay calm in every situation"], ["leaf", "Learn to detach"], ["pray", "Time with God every day"], ["run", "Health and fitness"], ["jar", "Saving habits"], ["spark", "Starting something new"]];
+  const tilt = i => [-3, 2.5, -1.5, 3, -2.5, 1.5, -2, 2][i % 8] + "deg";
+  let photos = [];
+  const db = new Promise(res => { try { const r = indexedDB.open("lacey27-vision", 1); r.onupgradeneeded = () => r.result.createObjectStore("photos", {keyPath: "id"}); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (err) { res(null); } });
+  const tx = async (mode, fn) => { const d = await db; if (!d) return null; return new Promise(res => { const t = d.transaction("photos", mode); const out = fn(t.objectStore("photos")); t.oncomplete = () => res(out && out.result); t.onerror = () => res(null); }); };
+  const draw = () => {
+    let h = CARDS.map((c, i) => `<figure class="pol" style="--r:${tilt(i)}"><div class="ph2"><svg viewBox="0 0 100 100" aria-hidden="true">${ART[c[0]]}</svg></div><p>${c[1]}</p></figure>`).join("");
+    h += photos.map((ph, j) => `<figure class="pol" style="--r:${tilt(CARDS.length + j)}"><div class="ph2"><img src="${ph.url}" alt="A photo you added"></div><p>&nbsp;</p><button class="rm" data-id="${ph.id}" aria-label="Remove this photo"><i>&times;</i></button></figure>`).join("");
+    h += `<button class="pol add" id="vadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add a photo</button>`;
+    $("board").innerHTML = h;
+  };
+  const loadPhotos = async () => {
+    const all = await tx("readonly", st => st.getAll()) || [];
+    photos.forEach(p => URL.revokeObjectURL(p.url));
+    photos = all.sort((a, b) => a.id - b.id).map(p => ({id: p.id, url: URL.createObjectURL(p.blob)}));
+    draw();
+  };
+  const shrink = file => new Promise(res => { const img = new Image(), u = URL.createObjectURL(file); img.onload = () => { const m = 900, sc = Math.min(1, m / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => res(b), "image/jpeg", .82); }; img.onerror = () => { URL.revokeObjectURL(u); res(null); }; img.src = u; });
+  $("board").addEventListener("click", async ev => {
+    const rm = ev.target.closest(".rm"); if (rm) { await tx("readwrite", st => st.delete(+rm.dataset.id)); loadPhotos(); return; }
+    if (ev.target.closest("#vadd")) $("vpick").click();
+  });
+  $("vpick").addEventListener("change", async () => { const f = $("vpick").files[0]; $("vpick").value = ""; if (!f) return; const b = await shrink(f); if (b) { await tx("readwrite", st => st.put({id: Date.now(), blob: b})); loadPhotos(); } });
+  draw(); loadPhotos();
+}
 
 /* ---------- arrival ---------- */
 if (A) {
