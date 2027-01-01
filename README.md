@@ -22,7 +22,7 @@ One page per friend, built from the answers they gave in the "Your 2027 Planner"
    - `photos`: optional. Put the image files in their folder and list them. Use places and things, not photos of people, because the page is open to anyone with the link.
      They show as polaroids on the Vision tab, before one drawn polaroid for their word, each goal and each focus area. The friend can also add their own photos there; those stay on their phone and never go online.
 4. Change the `<title>` and `apple-mobile-web-app-title` lines to their name.
-5. Push to `main`. Their page is then at `https://huzey00.github.io/planners/<folder>/` once GitHub Pages is switched on.
+5. Push to `main`. Their page is then at `https://huzey00.github.io/<folder>/` (this project is meant to be named `huzey00.github.io`, which puts pages at the top of that address) once GitHub Pages is switched on.
 
 ## Privacy
 
