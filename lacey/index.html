@@ -355,6 +355,16 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
   .habits{grid-template-columns:repeat(4,minmax(0,1fr))}
   .two .habits{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* my data: back up and restore */
+.mydata{max-width:560px;margin:0 auto 40px;padding:20px;border-radius:var(--r3);background:var(--surface);text-align:left}
+.md-t{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--text)}
+.md-s{margin-top:6px;font-size:15px;color:var(--text-muted);line-height:1.5}
+.md-n{margin-top:10px;font-size:15px;color:var(--text-faint);min-height:1.4em}
+.md-n.due{color:var(--text)}
+.md-n.due::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle}
+.md-b{display:flex;gap:10px;margin-top:12px}
+.md-b .btn{flex:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.meme{transform:none;transition:opacity .3s linear!important}}
 </style>
 </head>
@@ -596,13 +606,20 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
         <button class="btn" id="ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Add to my calendar</button>
       </div>
       <p class="note" id="note" role="status"></p>
-      <p class="hint">Your own dates stay on this phone. The calendar file adds each one with a reminder at 9 PM the evening before, plus a reminder to log your day every evening at 9 PM.</p>
+      <p class="hint">Your own dates stay on this phone. The calendar file adds each one with a reminder at 9 PM the evening before, plus a reminder to log your day every evening at 9 PM and one to back up every Sunday at 8 PM.</p>
     </div>
   </section>
   </div>
 </main>
 
 <footer>
+  <div class="mydata" id="mydata">
+    <p class="md-t">My data</p>
+    <p class="md-s">Everything you tick or type lives only in this browser. Save a backup now and then, and use Restore if you switch phones or clear your browser.</p>
+    <p class="md-n" id="bknote" role="status"></p>
+    <div class="md-b"><button class="btn ghost" id="bkbtn">Back up</button><button class="btn ghost" id="rsbtn">Restore</button></div>
+    <input type="file" id="rsfile" accept=".json,application/json" hidden>
+  </div>
   <div class="orn"><i></i></div>
   <p class="serif">Made for you, with love</p>
   <p>Everything you tick or type here stays on this phone.<br>Add this page to your Home Screen to open it like an app.</p>
@@ -1086,8 +1103,15 @@ $("ics").addEventListener("click", async () => {
       "DESCRIPTION:Tick your habits and do your check-in on your 2027 page.", "RRULE:FREQ=DAILY;UNTIL=20271231T235900",
       "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Log your day", "TRIGGER:PT0M", "END:VALARM",
       "END:VEVENT"].join("\r\n")); }
+  { const bd = {SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6}["SU"] ?? 0; const d1 = new Date(); d1.setHours(0, 0, 0, 0); if (d1.getFullYear() < 2027) d1.setFullYear(2027, 0, 1); while (d1.getDay() !== bd) d1.setDate(d1.getDate() + 1);
+    const hm = "20" + "00";
+    ev.push(["BEGIN:VEVENT", "UID:" + "lacey" + "2027-backup@planner", "DTSTAMP:" + stamp,
+      "DTSTART:" + icsDate(d1) + "T" + hm + "00", "DTEND:" + icsDate(d1) + "T" + hm.slice(0, 2) + "1000", "SUMMARY:Back up your planner",
+      "DESCRIPTION:Open your 2027 page and tap Back up at the bottom.", "RRULE:FREQ=WEEKLY;BYDAY=" + "SU" + ";UNTIL=20271231T235900",
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Back up your planner", "TRIGGER:PT0M", "END:VALARM",
+      "END:VEVENT"].join("\r\n")); }
   const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Lacey 2027//Planner//EN", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].join("\r\n");
-  const done = "Open the file and choose Add All to put " + list.length + (list.length === 1 ? " date" : " dates") + " and a daily 9 PM reminder to log your day in your calendar.";
+  const done = "Open the file and choose Add All to put " + list.length + (list.length === 1 ? " date" : " dates") + ", a daily 9 PM reminder to log your day and a Sunday 8 PM reminder to back up in your calendar.";
   if (dlcap) {
     try { await dlcap.save({filename: "lacey-2027-dates.ics", data: body}); $("note").textContent = done; }
     catch (e) { $("note").textContent = "The calendar file wasn't saved. Try again."; }
@@ -1101,6 +1125,59 @@ $("ics").addEventListener("click", async () => {
     $("note").textContent = done;
   } catch (e) { $("note").textContent = "Your browser blocked the calendar file. Try again in Safari or Chrome."; }
 });
+
+/* ---------- my data: back up and restore ---------- */
+{
+  const VDB = "lacey27-vision";
+  const openDB = () => new Promise(res => { try { const r = indexedDB.open(VDB, 1); r.onupgradeneeded = () => r.result.createObjectStore("photos", {keyPath: "id"}); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (err) { res(null); } });
+  const toURL = b => new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = () => res(null); f.readAsDataURL(b); });
+  const ago = t => { const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : d + " days ago"; };
+  const showNote = () => {
+    let t = 0; try { t = +localStorage.getItem(K + "lastbackup") || 0; } catch (err) {}
+    const n = $("bknote"); const due = !t || Date.now() - t > 7 * 864e5;
+    n.classList.toggle("due", due);
+    n.textContent = !t ? "You haven't saved a backup yet." : due ? "Your last backup was " + ago(t) + ". Time for a fresh one." : "Last backup: " + ago(t) + ".";
+  };
+  $("bkbtn").addEventListener("click", async () => {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(K) && k !== K + "lastbackup") data[k.slice(K.length)] = localStorage.getItem(k); }
+    const photos = [];
+    const d = await openDB();
+    if (d) { const all = await new Promise(res => { const rq = d.transaction("photos").objectStore("photos").getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => res([]); }); for (const p of all) { const u = await toURL(p.blob); if (u) photos.push({id: p.id, url: u}); } }
+    const stamp = new Date();
+    const body = JSON.stringify({planner: K, title: "Lacey's 2027", saved: stamp.toISOString(), data, photos});
+    const name = "lacey" + "-backup-" + stamp.toISOString().slice(0, 10) + ".json";
+    let ok = false;
+    try {
+      if (typeof dlcap !== "undefined" && dlcap) { await dlcap.save({filename: name, data: body}); ok = true; }
+      else {
+        const file = new File([body], name, {type: "application/json"});
+        if (navigator.canShare && navigator.canShare({files: [file]}) && /iPhone|iPad|Android/i.test(navigator.userAgent)) { await navigator.share({files: [file], title: name}); ok = true; }
+        else { const url = URL.createObjectURL(file); const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); ok = true; }
+      }
+    } catch (err) { if (err && err.name === "AbortError") { showNote(); return; } }
+    if (ok) { try { localStorage.setItem(K + "lastbackup", String(Date.now())); } catch (err) {} showNote(); $("bknote").textContent = "Backup saved as " + name + ". Keep it somewhere safe, like Files or your email."; }
+    else $("bknote").textContent = "Your browser blocked the backup. Try again in Safari or Chrome.";
+  });
+  $("rsbtn").addEventListener("click", () => $("rsfile").click());
+  $("rsfile").addEventListener("change", async () => {
+    const f = $("rsfile").files[0]; $("rsfile").value = ""; if (!f) return;
+    let b; try { b = JSON.parse(await f.text()); } catch (err) { $("bknote").textContent = "That file isn't a planner backup."; return; }
+    if (!b || typeof b.data !== "object" || b.planner !== K) { $("bknote").textContent = "That backup is for a different planner page, so nothing was changed."; return; }
+    const when = b.saved ? new Date(b.saved).toLocaleDateString(undefined, {day: "numeric", month: "long", year: "numeric"}) : "an earlier date";
+    if (!confirm("Restore the backup from " + when + "? It replaces everything on this page on this phone, including today's ticks.")) return;
+    const drop = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(K) && k !== K + "lastbackup") drop.push(k); }
+    drop.forEach(k => localStorage.removeItem(k));
+    Object.entries(b.data).forEach(([k, v]) => { if (typeof v === "string") localStorage.setItem(K + k, v); });
+    const d = await openDB();
+    if (d && Array.isArray(b.photos)) {
+      const blobs = await Promise.all(b.photos.filter(p => typeof p.url === "string" && p.url.startsWith("data:image/")).map(async p => ({id: p.id, blob: await (await fetch(p.url)).blob()})));
+      await new Promise(res => { const t = d.transaction("photos", "readwrite"); const st = t.objectStore("photos"); st.clear(); blobs.forEach(p => st.put(p)); t.oncomplete = res; t.onerror = res; });
+    }
+    location.reload();
+  });
+  showNote();
+}
 
 /* ---------- tabs ---------- */
 {

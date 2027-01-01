@@ -5,26 +5,8 @@ const C = Object.assign({respond: true, letGo: true, savings: true, verse: "kjv"
 const e = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const root = document.documentElement.style;
 Object.entries(C.colors || {}).forEach(([k, v]) => root.setProperty("--" + k, v));
-const TABICON = {
-  today: '<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/>',
-  progress: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-  savings: '<path d="M7 7h10l1.5 3v8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-8z"/><path d="M8 4h8v3H8z"/><path d="M12 12v4"/>',
-  vision: '<rect x="3" y="5" width="13" height="14" rx="1.5" transform="rotate(-6 9.5 12)"/><rect x="9" y="4" width="12" height="14" rx="1.5" transform="rotate(6 15 11)"/>'
-};
-const TABS = [["today", "Today"], ["progress", "Progress"]].concat(C.savings ? [["savings", "Savings"]] : [], [["vision", "Vision"]]);
-const NAV = `<nav class="tabs" role="tablist" aria-label="Sections" style="grid-template-columns:repeat(${TABS.length},minmax(0,1fr))">
-  <div class="brand"><b>2027</b><span>${e(C.name)}</span></div>
-${TABS.map(([k, n]) => `  <button class="tab" role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${k === "today"}" data-tab="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${TABICON[k]}</svg><span>${n}</span></button>`).join("\n")}
-</nav>`;
-document.getElementById("app").outerHTML = `<div class="app">
-${NAV}
-<div class="content">
-<header class="hero">
-  <svg class="scene" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
-    </defs>
-    <rect width="1200" height="900" fill="#06050b"/>
+const SCENES = {
+  ocean: `    <rect width="1200" height="900" fill="#06050b"/>
     <rect y="210" width="1200" height="120" fill="#0b0716"/>
     <rect y="330" width="1200" height="90" fill="#120a21"/>
     <rect y="420" width="1200" height="60" fill="#1a0f2d"/>
@@ -63,7 +45,50 @@ ${NAV}
         <circle cx="806" cy="534" r="7"/><circle cx="817" cy="536" r="6"/>
       </g>
     </g>
-  </svg>
+`,
+  fireworks: `    <rect width="1200" height="900" fill="#050807"/>
+    <rect y="240" width="1200" height="120" fill="#07100d"/>
+    <rect y="360" width="1200" height="90" fill="#0a1713"/>
+    <rect y="450" width="1200" height="70" fill="#0e1f19"/>
+    <g id="stars"></g>
+    <g fill="#f3ece4"><circle cx="700" cy="250" r="70" opacity=".05"/><circle cx="700" cy="250" r="26" fill="#efe6da"/></g>
+    ${[[540, 118, 58, "var(--accent)", 0], [600, 318, 50, "#8e2b45", 2.2], [745, 400, 40, "#2f9e73", 1.1], [1000, 190, 84, "#f5f3ef", 3.0], [880, 300, 56, "var(--accent)", 1.7]].map(([x, y, r, c, d]) => `<g class="fw" style="animation-delay:-${d}s;transform-origin:${x}px ${y}px" stroke="${c}" fill="${c}" stroke-linecap="round">${Array.from({length: 14}, (_, i) => { const t = i / 14 * Math.PI * 2; return `<line x1="${(x + Math.cos(t) * r * .32).toFixed(1)}" y1="${(y + Math.sin(t) * r * .32).toFixed(1)}" x2="${(x + Math.cos(t) * r * .86).toFixed(1)}" y2="${(y + Math.sin(t) * r * .86).toFixed(1)}" stroke-width="2.2"/><circle cx="${(x + Math.cos(t) * r).toFixed(1)}" cy="${(y + Math.sin(t) * r).toFixed(1)}" r="2.6" stroke="none"/>`; }).join("")}</g>`).join("")}
+    <path d="M0 470 C120 430 220 440 330 462 C430 480 520 450 640 440 C760 430 860 462 980 470 C1080 476 1150 460 1200 456 L1200 520 L0 520Z" fill="#0c1a15"/>
+    <path d="M0 500 C140 480 260 486 380 498 C520 510 640 488 780 486 C920 484 1040 500 1200 494 L1200 520 L0 520Z" fill="#08120f"/>
+    <g fill="#050b09">${[[40, 470, 46], [78, 478, 34], [180, 452, 52], [222, 462, 38], [610, 446, 44], [650, 452, 56], [700, 462, 36], [1010, 470, 50], [1052, 476, 36], [1150, 460, 54]].map(([x, y, h]) => `<path d="M${x} ${y - h}l${h * .26} ${h * .42}h-${h * .1}l${h * .2} ${h * .34}h-${h * .12}l${h * .22} ${h * .3}H${x - h * .8 * .5}l${h * .22}-${h * .3}h-${h * .12}l${h * .2}-${h * .34}h-${h * .1}z" transform="translate(${-h * .0} 0)"/><rect x="${x - 2}" y="${y + h * .06}" width="4" height="${h * .16}"/>`).join("")}</g>
+    <rect y="518" width="1200" height="262" fill="#07110e"/><rect y="518" width="1200" height="84" fill="#0c1d18"/><rect y="602" width="1200" height="84" fill="#091712"/>
+    <line x1="0" y1="518.5" x2="1200" y2="518.5" stroke="#e2c2a4" stroke-opacity=".25"/>
+    <g id="refl" stroke="#e2c2a4" stroke-linecap="round" fill="none" opacity=".8"></g>
+    <g fill="none" stroke-linecap="round">
+      <path class="drift" d="M-120 560 q50 -10 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" stroke="#2f9e73" stroke-opacity=".3" stroke-width="1.4"/>
+      <path class="drift s" d="M-120 620 q70 -14 140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0" stroke="#8e2b45" stroke-opacity=".35" stroke-width="1.6"/>
+      <path class="drift f" d="M-120 690 q90 -18 180 0 t180 0 t180 0 t180 0 t180 0 t180 0 t180 0 t180 0 t180 0" stroke="#e2c2a4" stroke-opacity=".25" stroke-width="1.8"/>
+    </g>
+    <path d="M0 790 C160 770 300 782 460 772 C620 762 760 780 900 770 C1020 762 1120 774 1200 768 L1200 900 L0 900Z" fill="#06100c"/>
+    <g fill="#040907">${[[880, 800, 120], [960, 812, 86], [1100, 796, 140], [60, 806, 90]].map(([x, y, h]) => `<path d="M${x} ${y - h}l${h * .2} ${h * .45}h-${h * .08}l${h * .18} ${h * .35}h-${h * .1}l${h * .2} ${h * .3}h-${h * .8}l${h * .2}-${h * .3}h-${h * .1}l${h * .18}-${h * .35}h-${h * .08}z"/>`).join("")}</g>
+`
+};
+const SCENE = SCENES[C.scene] || SCENES.ocean;
+const TABICON = {
+  today: '<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/>',
+  progress: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  savings: '<path d="M7 7h10l1.5 3v8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-8z"/><path d="M8 4h8v3H8z"/><path d="M12 12v4"/>',
+  vision: '<rect x="3" y="5" width="13" height="14" rx="1.5" transform="rotate(-6 9.5 12)"/><rect x="9" y="4" width="12" height="14" rx="1.5" transform="rotate(6 15 11)"/>'
+};
+const TABS = [["today", "Today"], ["progress", "Progress"]].concat(C.savings ? [["savings", "Savings"]] : [], [["vision", "Vision"]]);
+const NAV = `<nav class="tabs" role="tablist" aria-label="Sections" style="grid-template-columns:repeat(${TABS.length},minmax(0,1fr))">
+  <div class="brand"><b>2027</b><span>${e(C.name)}</span></div>
+${TABS.map(([k, n]) => `  <button class="tab" role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${k === "today"}" data-tab="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${TABICON[k]}</svg><span>${n}</span></button>`).join("\n")}
+</nav>`;
+document.getElementById("app").outerHTML = `<div class="app">
+${NAV}
+<div class="content">
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 900" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+${SCENE}  </svg>
 
   <div class="topbar">
     <span class="date" id="today"></span>
@@ -77,7 +102,7 @@ ${NAV}
   <div class="title">
     <h1 class="name"><span id="greet">Hello</span>, ${e(C.name)}</h1>
     <p class="peace">${e(C.word)}</p>
-    <p class="sub">Your word for 2027</p>
+    <p class="sub">${e(C.wordSub || "Your word for 2027")}</p>
   </div>
 </header>
 <div class="stats">
@@ -86,6 +111,11 @@ ${NAV}
       <div><b id="peacewk">–</b><span>calm this week</span></div>
     </div>
 
+${C.countdown ? `<div class="count-card" id="countcard">
+  <svg class="cc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>
+  <div class="cc-tx"><p class="cc-label">${e(C.countdown.label || "Counting down")}</p><p class="cc-date" id="ccdate"></p></div>
+  <div class="cc-num"><b id="ccdays">0</b><span id="ccunit">days</span></div>
+</div>` : ""}
 <main>
 <div class="panel" id="p-today" role="tabpanel" aria-label="Today">
 
@@ -241,7 +271,7 @@ ${C.savings ? `<div class="panel" id="p-savings" role="tabpanel" aria-label="Sav
         <button class="btn" id="ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Add to my calendar</button>
       </div>
       <p class="note" id="note" role="status"></p>
-      <p class="hint">Your own dates stay on this phone. The calendar file adds each one with a reminder at 9 PM the evening before, plus a reminder to log your day every evening at 9 PM.</p>
+      <p class="hint">Your own dates stay on this phone. The calendar file adds each one with a reminder at 9 PM the evening before, plus a reminder to log your day every evening at 9 PM and a weekly one to back up.</p>
     </div>
   </section>
 
@@ -249,6 +279,13 @@ ${C.savings ? `<div class="panel" id="p-savings" role="tabpanel" aria-label="Sav
 </main>
 
 <footer>
+  <div class="mydata" id="mydata">
+    <p class="md-t">My data</p>
+    <p class="md-s">Everything you tick or type lives only in this browser. Save a backup now and then, and use Restore if you switch phones or clear your browser.</p>
+    <p class="md-n" id="bknote" role="status"></p>
+    <div class="md-b"><button class="btn ghost" id="bkbtn">Back up</button><button class="btn ghost" id="rsbtn">Restore</button></div>
+    <input type="file" id="rsfile" accept=".json,application/json" hidden>
+  </div>
   <div class="orn"><i></i></div>
   <p class="serif">Made for you, with love</p>
   <p>Everything you tick or type here stays on this phone.<br>Add this page to your Home Screen to open it like an app.</p>
@@ -279,6 +316,9 @@ const ICON = {
   brief: '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5h6v2M3 13h18"/>',
   jar: '<path d="M8 3h8v3H8z"/><path d="M7 6h10l1 3v10a2 2 0 01-2 2H8a2 2 0 01-2-2V9z"/><path d="M9 14h6"/>',
   spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+  book: '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 014 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5a1.5 1.5 0 001.5-1.5z"/>',
+  plane: '<path d="M10.5 13.5L3 11l1.5-1.5 7.5 1 4.5-4.5c.8-.8 2.2-.8 3 0s.8 2.2 0 3L15 13.5l1 7.5-1.5 1.5-2.5-7.5-3 3V20l-1.5 1-1-3-3-1 1-1.5h2z"/>',
+  home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   cake: '<path d="M4 20h16v-7H4z"/><path d="M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 4 0"/><path d="M12 13V9M12 6v.5"/>'
@@ -722,8 +762,15 @@ $("ics").addEventListener("click", async () => {
       "DESCRIPTION:Tick your habits and do your check-in on your 2027 page.", "RRULE:FREQ=DAILY;UNTIL=20271231T235900",
       "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Log your day", "TRIGGER:PT0M", "END:VALARM",
       "END:VEVENT"].join("\r\n")); }
+  { const bd = {SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6}[(C.backupReminder || {}).day || "SU"] ?? 0; const d1 = new Date(); d1.setHours(0, 0, 0, 0); if (d1.getFullYear() < 2027) d1.setFullYear(2027, 0, 1); while (d1.getDay() !== bd) d1.setDate(d1.getDate() + 1);
+    const hm = ((C.backupReminder || {}).time || "20:00").slice(0, 2) + ((C.backupReminder || {}).time || "20:00").slice(3, 5);
+    ev.push(["BEGIN:VEVENT", "UID:" + C.slug + "2027-backup@planner", "DTSTAMP:" + stamp,
+      "DTSTART:" + icsDate(d1) + "T" + hm + "00", "DTEND:" + icsDate(d1) + "T" + hm.slice(0, 2) + "1000", "SUMMARY:Back up your planner",
+      "DESCRIPTION:Open your 2027 page and tap Back up at the bottom.", "RRULE:FREQ=WEEKLY;BYDAY=" + (C.backupReminder || {}).day || "SU" + ";UNTIL=20271231T235900",
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Back up your planner", "TRIGGER:PT0M", "END:VALARM",
+      "END:VEVENT"].join("\r\n")); }
   const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//" + C.name + " 2027//Planner//EN", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].join("\r\n");
-  const done = "Open the file and choose Add All to put " + list.length + (list.length === 1 ? " date" : " dates") + " and a daily 9 PM reminder to log your day in your calendar.";
+  const done = "Open the file and choose Add All to put " + list.length + (list.length === 1 ? " date" : " dates") + ", a daily 9 PM reminder to log your day and a weekly reminder to back up in your calendar.";
   if (dlcap) {
     try { await dlcap.save({filename: C.slug + "-2027-dates.ics", data: body}); $("note").textContent = done; }
     catch (e) { $("note").textContent = "The calendar file wasn't saved. Try again."; }
@@ -739,6 +786,83 @@ $("ics").addEventListener("click", async () => {
 });
 
 /* ---------- arrival ---------- */
+/* ---------- countdown ---------- */
+if (C.countdown && $("countcard")) {
+  const [cy, cm, cd] = C.countdown.date.split("-").map(Number);
+  const target = new Date(cy, cm - 1, cd);
+  $("ccdate").textContent = target.toLocaleDateString(undefined, {weekday: "long", day: "numeric", month: "long"});
+  const tick = () => {
+    const now = new Date(), ms = target - now;
+    const card = $("countcard");
+    if (ms <= 0) {
+      const sameDay = now.toDateString() === target.toDateString();
+      card.classList.toggle("here", sameDay);
+      $("ccdays").textContent = sameDay ? "♥" : "";
+      $("ccunit").textContent = sameDay ? "today" : "";
+      card.querySelector(".cc-label").textContent = sameDay ? (C.countdown.arrived || "Today's the day") : (C.countdown.after || "Hope it was lovely");
+      if (!sameDay) $("ccdate").textContent = "";
+      return;
+    }
+    const days = Math.floor(ms / 864e5), hrs = Math.floor(ms % 864e5 / 36e5);
+    $("ccdays").textContent = days > 0 ? days : hrs;
+    $("ccunit").textContent = days > 0 ? (days === 1 ? "day" : "days") + (hrs ? " " + hrs + " h" : "") : (hrs === 1 ? "hour" : "hours");
+  };
+  tick(); setInterval(tick, 60000);
+}
+
+/* ---------- my data: back up and restore ---------- */
+{
+  const VDB = K.replace(/:$/, "") + "-vision";
+  const openDB = () => new Promise(res => { try { const r = indexedDB.open(VDB, 1); r.onupgradeneeded = () => r.result.createObjectStore("photos", {keyPath: "id"}); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (err) { res(null); } });
+  const toURL = b => new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = () => res(null); f.readAsDataURL(b); });
+  const ago = t => { const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : d + " days ago"; };
+  const showNote = () => {
+    let t = 0; try { t = +localStorage.getItem(K + "lastbackup") || 0; } catch (err) {}
+    const n = $("bknote"); const due = !t || Date.now() - t > 7 * 864e5;
+    n.classList.toggle("due", due);
+    n.textContent = !t ? "You haven't saved a backup yet." : due ? "Your last backup was " + ago(t) + ". Time for a fresh one." : "Last backup: " + ago(t) + ".";
+  };
+  $("bkbtn").addEventListener("click", async () => {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(K) && k !== K + "lastbackup") data[k.slice(K.length)] = localStorage.getItem(k); }
+    const photos = [];
+    const d = await openDB();
+    if (d) { const all = await new Promise(res => { const rq = d.transaction("photos").objectStore("photos").getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => res([]); }); for (const p of all) { const u = await toURL(p.blob); if (u) photos.push({id: p.id, url: u}); } }
+    const stamp = new Date();
+    const body = JSON.stringify({planner: K, title: C.name + "'s 2027", saved: stamp.toISOString(), data, photos});
+    const name = C.slug + "-backup-" + stamp.toISOString().slice(0, 10) + ".json";
+    let ok = false;
+    try {
+      if (typeof dlcap !== "undefined" && dlcap) { await dlcap.save({filename: name, data: body}); ok = true; }
+      else {
+        const file = new File([body], name, {type: "application/json"});
+        if (navigator.canShare && navigator.canShare({files: [file]}) && /iPhone|iPad|Android/i.test(navigator.userAgent)) { await navigator.share({files: [file], title: name}); ok = true; }
+        else { const url = URL.createObjectURL(file); const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); ok = true; }
+      }
+    } catch (err) { if (err && err.name === "AbortError") { showNote(); return; } }
+    if (ok) { try { localStorage.setItem(K + "lastbackup", String(Date.now())); } catch (err) {} showNote(); $("bknote").textContent = "Backup saved as " + name + ". Keep it somewhere safe, like Files or your email."; }
+    else $("bknote").textContent = "Your browser blocked the backup. Try again in Safari or Chrome.";
+  });
+  $("rsbtn").addEventListener("click", () => $("rsfile").click());
+  $("rsfile").addEventListener("change", async () => {
+    const f = $("rsfile").files[0]; $("rsfile").value = ""; if (!f) return;
+    let b; try { b = JSON.parse(await f.text()); } catch (err) { $("bknote").textContent = "That file isn't a planner backup."; return; }
+    if (!b || typeof b.data !== "object" || b.planner !== K) { $("bknote").textContent = "That backup is for a different planner page, so nothing was changed."; return; }
+    const when = b.saved ? new Date(b.saved).toLocaleDateString(undefined, {day: "numeric", month: "long", year: "numeric"}) : "an earlier date";
+    if (!confirm("Restore the backup from " + when + "? It replaces everything on this page on this phone, including today's ticks.")) return;
+    const drop = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(K) && k !== K + "lastbackup") drop.push(k); }
+    drop.forEach(k => localStorage.removeItem(k));
+    Object.entries(b.data).forEach(([k, v]) => { if (typeof v === "string") localStorage.setItem(K + k, v); });
+    const d = await openDB();
+    if (d && Array.isArray(b.photos)) {
+      const blobs = await Promise.all(b.photos.filter(p => typeof p.url === "string" && p.url.startsWith("data:image/")).map(async p => ({id: p.id, blob: await (await fetch(p.url)).blob()})));
+      await new Promise(res => { const t = d.transaction("photos", "readwrite"); const st = t.objectStore("photos"); st.clear(); blobs.forEach(p => st.put(p)); t.oncomplete = res; t.onerror = res; });
+    }
+    location.reload();
+  });
+  showNote();
+}
+
 /* ---------- tabs ---------- */
 {
   const tabs = [...document.querySelectorAll(".tab")];
@@ -762,7 +886,7 @@ $("ics").addEventListener("click", async () => {
 /* ---------- vision board: their word, goals and focus areas as polaroids, plus their own photos ---------- */
 {
   const art = n => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="var(--surface)"/><circle cx="50" cy="48" r="30" fill="var(--accent)" opacity=".1"/><g transform="translate(26 24) scale(2)" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${ICON[n] || ICON.spark}</g></svg>`;
-  const CARDS = [["moon", C.word + ", all year"]].concat((C.goals || []).map(g => [g.icon, g.title || GOALS_DEFAULT_TITLE[g.track] || ""]), (C.focus || []).map(f => [f[1], f[0]]));
+  const CARDS = [["moon", C.word + ", all year"]].concat(C.visionCards || [], (C.goals || []).map(g => [g.icon, g.title || GOALS_DEFAULT_TITLE[g.track] || ""]), (C.focus || []).map(f => [f[1], f[0]]));
   const tilt = i => [-3, 2.5, -1.5, 3, -2.5, 1.5, -2, 2][i % 8] + "deg";
   let photos = [];
   const db = new Promise(res => { try { const r = indexedDB.open(K.replace(/:$/, "") + "-vision", 1); r.onupgradeneeded = () => r.result.createObjectStore("photos", {keyPath: "id"}); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (err) { res(null); } });
