@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07060d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lacey 2027">
+<meta name="robots" content="noindex, nofollow">
+<title>Lacey's 2027</title>
+<meta name="claude:search" content="A personal 2027 planner page opening on an illustrated moonlit ocean with a palm tree, with a daily Bible verse, habit ticks with a progress ring, a guided breathing moon, goal check-ins, a savings jar and a list of dates that can be added to a phone calendar. Black, gold and purple, elegant and dark, with optional ocean sound. Everything ticked or typed stays on the viewer's own phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0910;--s1:#141019;--s2:#1b1523;--plum:#2a1842;--plum2:#1c1030;--gold:#d9b662;--gold2:#f1dc9c;--ink:#f4efe6;--soft:#bdb2c9;--mute:#8d8399;--edge:rgba(217,182,98,.16);--shadow:0 24px 48px -28px rgba(0,0,0,.9)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+body,.big,.pring b,.dd b,.n b,.stats b{font-variant-numeric:lining-nums}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:8px}
+svg{display:block}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:min(100svh,860px);min-height:620px;overflow:hidden;isolation:isolate}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:62%;z-index:-1;background:linear-gradient(to top,var(--bg) 4%,rgba(11,9,16,.86) 34%,rgba(11,9,16,0))}
+.topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:max(16px,env(safe-area-inset-top)) 18px 0}
+.date{font-size:14px;color:var(--soft);background:rgba(11,9,16,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;border:1px solid rgba(241,220,156,.14)}
+.sound{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 12px;border-radius:999px;border:1px solid rgba(241,220,156,.22);background:rgba(11,9,16,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:14px;color:var(--gold2)}
+.sound svg{width:18px;height:18px}
+.sound .on{display:none}.sound[aria-pressed=true] .on{display:block}.sound[aria-pressed=true] .off{display:none}
+.title{position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px;max-width:1040px;margin:0 auto}
+.name{font-size:clamp(26px,6vw,34px);color:var(--ink);font-weight:500}
+.peace{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:clamp(104px,30vw,190px);line-height:.82;margin:2px 0 0 -6px;background:linear-gradient(100deg,#b98f3e 0%,#f4e2a6 38%,#d9b662 60%,#f7ebc2 78%,#b98f3e 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite;filter:drop-shadow(0 6px 24px rgba(217,182,98,.18))}
+@keyframes sheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.sub{margin-top:10px;color:var(--soft);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;border-radius:18px;background:rgba(27,21,35,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--edge);max-width:460px}
+.stats div{padding:14px 10px;text-align:center}
+.stats div+div{border-left:1px solid var(--edge)}
+.stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;line-height:1;color:var(--gold2);font-variant-numeric:lining-nums tabular-nums}
+.stats span{font-size:12px;color:var(--soft)}
+
+/* ---------- layout ---------- */
+main{max-width:1040px;margin:0 auto;padding:0 18px 20px}
+.sec{margin-top:56px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.head h2{font-size:clamp(32px,7vw,42px);color:var(--ink)}
+.head small{font-size:13px;color:var(--mute)}
+.lead{margin-top:8px;color:var(--soft);font-size:15px;max-width:52ch}
+.flabel{margin:26px 0 0;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--gold2)}
+.card{position:relative;background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--edge);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.two{display:grid;gap:18px}
+@media(min-width:880px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}}
+.orn{display:flex;align-items:center;gap:12px;color:var(--gold);margin:0 auto;width:120px;opacity:.8}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.5}
+.orn i{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.anim .reveal{transition:none}
+.burst{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#f1dc9c;pointer-events:none;box-shadow:0 0 8px rgba(241,220,156,.8)}
+
+/* verse */
+.verse{margin-top:-6px;background:radial-gradient(120% 90% at 100% 0%,#3b2260 0%,var(--plum) 40%,var(--plum2) 100%);border-color:rgba(217,182,98,.24);padding:30px 24px 26px;overflow:hidden}
+.verse .q{position:absolute;right:14px;top:-18px;font-family:"Cormorant Garamond",serif;font-size:170px;line-height:1;color:var(--gold);opacity:.16}
+.verse .lbl{font-size:13px;color:var(--gold2);display:flex;align-items:center;gap:8px}
+.verse .lbl svg{width:16px;height:16px}
+.verse blockquote{margin:16px 0 0;font-family:"Cormorant Garamond",serif;font-size:clamp(25px,6.4vw,34px);line-height:1.28;color:var(--ink)}
+.verse .ref{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.verse .ref b{color:var(--gold2);font-weight:600}
+.verse .ref span{color:var(--soft);font-size:12px}
+
+/* today */
+.ringwrap{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.pring{width:84px;height:84px;flex:none;position:relative}
+.pring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.pring circle{fill:none;stroke-width:6}
+.pring .t{stroke:rgba(217,182,98,.14)}
+.pring .f{stroke:url(#gg);stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}
+.pring b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--gold2)}
+.ringwrap p{color:var(--soft);font-size:15px}
+.ringwrap strong{display:block;color:var(--ink);font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;line-height:1.15}
+.habits{display:grid;gap:10px}
+.habit{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 14px 10px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.025);text-align:left;transition:background .3s,border-color .3s,transform .15s}
+.habit:active{transform:scale(.985)}
+.habit .ic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(217,182,98,.1);color:var(--gold)}
+.habit .ic svg{width:20px;height:20px}
+.habit .tx{flex:1;font-weight:500}
+.habit .tx small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+.habit .ck{width:28px;height:28px;flex:none;border-radius:50%;border:1.5px solid rgba(217,182,98,.55);display:grid;place-items:center;transition:background .3s}
+.habit .ck svg{width:14px;height:14px;opacity:0;transform:scale(.4);transition:.3s}
+.habit[aria-pressed=true]{background:linear-gradient(90deg,rgba(217,182,98,.16),rgba(217,182,98,.05));border-color:rgba(217,182,98,.4)}
+.habit[aria-pressed=true] .ck{background:var(--gold);border-color:var(--gold)}
+.habit[aria-pressed=true] .ck svg{opacity:1;transform:none}
+.habit[aria-pressed=true] .ic{background:var(--gold);color:#1b1208}
+.song{margin-top:14px;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.25);border:1px dashed rgba(217,182,98,.28)}
+.vinyl{width:46px;height:46px;flex:none;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);position:relative;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.vinyl::after{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--gold)}
+.song.playing .vinyl{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song label{display:block;font-size:12px;color:var(--mute)}
+.song input{width:100%;border:0;background:transparent;padding:2px 0;font-size:16px;color:var(--ink);outline:none}
+.song input::placeholder{color:var(--soft);opacity:.85}
+
+/* calm */
+.calm{display:grid;justify-items:center;text-align:center;gap:16px;padding:28px 22px;overflow:hidden;background:radial-gradient(90% 70% at 50% 40%,#24153a 0%,var(--s1) 70%)}
+.orb{position:relative;width:200px;height:200px;margin-top:22px;display:grid;place-items:center}
+.orb .halo{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(217,182,98,.35)}
+.orb .halo.b{inset:-14px;opacity:.5}.orb .halo.c{inset:-30px;opacity:.25}
+.orb .moon{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fbf1cf 0%,#e9cf86 45%,#b88f3f 100%);box-shadow:0 0 50px rgba(241,220,156,.35),inset -14px -18px 30px rgba(90,60,20,.35);transform:scale(.62);transition:transform 4s cubic-bezier(.45,0,.55,1),box-shadow 4s}
+.orb.big .moon{transform:scale(1);box-shadow:0 0 90px rgba(241,220,156,.5),inset -14px -18px 30px rgba(90,60,20,.35)}
+.ph{margin-top:18px;font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--ink);min-height:1.2em}
+.calm .sm{font-size:14px;color:var(--soft);max-width:30ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(180deg,#e6c678,#c9a24e);color:#1b1208;font-weight:700;font-size:15px;box-shadow:0 10px 24px -12px rgba(217,182,98,.6)}
+.btn.ghost{background:transparent;color:var(--gold2);box-shadow:none}
+.btn svg{width:18px;height:18px}
+.count{font-size:13px;color:var(--mute)}
+
+/* goals */
+.goals{display:grid;gap:14px}
+@media(min-width:880px){.goals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.goal{padding:20px}
+.goal .gi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--plum);color:var(--gold2);margin-bottom:14px}
+.goal .gi svg{width:22px;height:22px}
+.goal h3{font-size:25px;line-height:1.12}
+.goal .pct{margin-top:6px;font-size:13px;color:var(--mute)}
+.pearls{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin-top:16px}
+.pearl{aspect-ratio:1;border-radius:50%;border:1px solid rgba(217,182,98,.35);background:transparent;padding:0;position:relative}
+.pearl[aria-pressed=true]{background:radial-gradient(circle at 35% 30%,#fbf1cf,#d9b662 60%,#a07a30);border-color:transparent;box-shadow:0 0 10px rgba(217,182,98,.35)}
+.pearl.now{outline:1px solid var(--gold2);outline-offset:2px}
+.mlabels{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin-top:6px;font-size:10px;color:var(--mute);text-align:center}
+.focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(min-width:880px){.focus{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fo{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:rgba(42,24,66,.55);border:1px solid rgba(217,182,98,.12);font-size:14px;font-weight:500;line-height:1.3}
+.fo svg{width:22px;height:22px;flex:none;color:var(--gold)}
+
+/* month */
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mhead h3{font-size:26px}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:transparent;display:grid;place-items:center;color:var(--gold2)}
+.arrow svg{width:18px;height:18px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font-size:11px;color:var(--mute);text-align:center;padding-bottom:4px}
+.day{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--soft);position:relative;font-variant-numeric:tabular-nums}
+.day.l1{background:rgba(217,182,98,.18);color:var(--ink)}
+.day.l2{background:rgba(217,182,98,.42);color:var(--ink)}
+.day.l3{background:radial-gradient(circle at 35% 30%,#f7e6ae,#d9b662 65%);color:#1b1208;font-weight:700}
+.day.today{box-shadow:0 0 0 1.5px var(--gold2)}
+.legend{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--mute)}
+.legend i{width:12px;height:12px;border-radius:50%}
+
+/* savings */
+.jarrow{display:flex;gap:18px;align-items:center}
+.jar{width:96px;flex:none}
+.jarrow .big{font-family:"Cormorant Garamond",serif;font-size:52px;line-height:1;color:var(--gold2)}
+.jarrow p{color:var(--soft);font-size:14px}
+.weeks{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin-top:18px}
+.wk{aspect-ratio:1;border-radius:50%;border:1px solid rgba(217,182,98,.3);background:transparent;padding:0}
+.wk[aria-pressed=true]{background:radial-gradient(circle at 35% 30%,#fbf1cf,#d9b662 60%,#a07a30);border-color:transparent}
+.wk.now{outline:1px solid var(--gold2);outline-offset:2px}
+.hint{margin-top:12px;font-size:12.5px;color:var(--mute)}
+
+/* dates */
+.dates{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dt{display:flex;align-items:center;gap:14px;padding:12px 12px 12px 14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}
+.dt .dd{width:52px;flex:none;text-align:center;border-radius:12px;background:var(--plum);padding:6px 0 7px}
+.dt .dd b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1;color:var(--gold2)}
+.dt .dd span{font-size:11px;color:var(--soft)}
+.dt .tx{flex:1;font-weight:500;line-height:1.3}
+.dt .tx small{display:block;font-weight:400;font-size:12.5px;color:var(--mute);margin-top:2px}
+.dt .n{text-align:right;font-size:12px;color:var(--mute);line-height:1.2}
+.dt .n b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--ink);font-weight:500}
+.dt .x{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--mute);display:grid;place-items:center}
+.dt .x svg{width:16px;height:16px}
+.dt.bd{border:1px dashed rgba(217,182,98,.35);background:rgba(217,182,98,.05)}
+.dt.bd .dd{background:transparent;border:1px solid rgba(217,182,98,.35)}
+.dt.mine{border-color:rgba(217,182,98,.28)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.actions .btn{flex:1 1 180px}
+.sheet{display:none;margin-top:14px;padding:16px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid var(--edge)}
+.sheet.open{display:block}
+.sheet label{display:block;font-size:12.5px;color:var(--soft);margin:0 0 6px}
+.sheet .f{margin-bottom:12px}
+.sheet input{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:var(--bg);font-size:16px;color-scheme:dark}
+.note{margin-top:12px;font-size:14px;color:var(--gold2);min-height:1.2em}
+
+footer{text-align:center;padding:56px 18px calc(48px + env(safe-area-inset-bottom));color:var(--mute);font-size:13.5px}
+footer .serif{font-size:24px;color:var(--soft);margin:16px 0 6px}
+
+/* scene motion */
+.tw{animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.drift{animation:drift 18s ease-in-out infinite alternate}
+.drift.s{animation-duration:26s}.drift.f{animation-duration:12s}
+@keyframes drift{to{transform:translateX(-80px)}}
+.shim{animation:shim 3.5s ease-in-out infinite}
+@keyframes shim{0%,100%{opacity:.35}50%{opacity:.9}}
+.foam{animation:foam 7s ease-in-out infinite}
+@keyframes foam{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:.9}}
+.shoot{animation:shoot 11s linear infinite;opacity:0}
+@keyframes shoot{0%,88%{opacity:0;transform:translate(0,0)}90%{opacity:1}96%{opacity:0;transform:translate(-220px,110px)}100%{opacity:0}}
+.sway{transform-origin:812px 520px;animation:sway 8s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(1.6deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#06050b"/><stop offset=".38" stop-color="#150c26"/><stop offset=".56" stop-color="#2c1747"/><stop offset=".63" stop-color="#4a2a63"/>
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a1844"/><stop offset=".5" stop-color="#150d24"/><stop offset="1" stop-color="#0b0910"/>
+      </linearGradient>
+      <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1c1522"/><stop offset="1" stop-color="#0b0910"/>
+      </linearGradient>
+      <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#f1dc9c" stop-opacity=".45"/><stop offset=".35" stop-color="#d9b662" stop-opacity=".16"/><stop offset="1" stop-color="#d9b662" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="moonface" cx=".38" cy=".35" r=".75">
+        <stop offset="0" stop-color="#fdf5da"/><stop offset=".55" stop-color="#efd99a"/><stop offset="1" stop-color="#c9a55a"/>
+      </radialGradient>
+      <linearGradient id="path" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f1dc9c" stop-opacity=".9"/><stop offset="1" stop-color="#f1dc9c" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+      <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e2a6"/><stop offset="1" stop-color="#c9a24e"/></linearGradient>
+    </defs>
+    <rect width="1200" height="900" fill="url(#sky)"/>
+    <g id="stars"></g>
+    <g class="shoot"><line x1="560" y1="120" x2="620" y2="90" stroke="#f4efe6" stroke-width="1.6" stroke-linecap="round"/></g>
+    <circle id="halo1" cx="700" cy="250" r="190" fill="url(#halo)"/>
+    <circle cx="700" cy="250" r="52" fill="url(#moonface)"/>
+    <g fill="#c9a55a" opacity=".16"><circle cx="684" cy="238" r="9"/><circle cx="716" cy="266" r="6"/><circle cx="708" cy="232" r="4"/><circle cx="688" cy="270" r="4.5"/></g>
+    <g fill="#9b7dbd" opacity=".3" filter="url(#soft)">
+      <g class="drift s"><ellipse cx="540" cy="300" rx="140" ry="11"/><ellipse cx="600" cy="292" rx="70" ry="9"/></g>
+      <g class="drift"><ellipse cx="830" cy="334" rx="110" ry="8"/><ellipse cx="790" cy="328" rx="50" ry="7"/></g>
+      <g class="drift f"><ellipse cx="650" cy="358" rx="80" ry="6"/></g>
+    </g>
+    <path d="M0 512 C70 470 130 480 190 452 C250 424 300 440 350 470 C390 492 430 500 470 506 L520 512 L520 520 L0 520Z" fill="#120a1f"/>
+    <path d="M0 520 C60 500 120 505 170 494 C230 480 280 496 330 510 L380 520Z" fill="#0d0817"/>
+    <rect y="518" width="1200" height="262" fill="url(#sea)"/>
+    <line x1="0" y1="518.5" x2="1200" y2="518.5" stroke="#f1dc9c" stroke-opacity=".28"/>
+    <ellipse cx="700" cy="640" rx="60" ry="130" fill="#f1dc9c" opacity=".06" filter="url(#soft)"/>
+    <g id="refl" stroke="#f1dc9c" stroke-linecap="round" fill="none"></g>
+    <g fill="none" stroke-linecap="round">
+      <path class="drift" d="M-120 560 q50 -10 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" stroke="#d9b662" stroke-opacity=".28" stroke-width="1.4"/>
+      <path class="drift s" d="M-120 605 q70 -14 140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0 t140 0" stroke="#9a78cc" stroke-opacity=".32" stroke-width="1.6"/>
+      <path class="drift f" d="M-120 660 q90 -18 180 0 t180 0 t180 0 t180 0 t180 0 t180 0 t180 0 t180 0 t180 0" stroke="#d9b662" stroke-opacity=".26" stroke-width="1.8"/>
+      <path class="drift s" d="M-120 720 q110 -22 220 0 t220 0 t220 0 t220 0 t220 0 t220 0 t220 0" stroke="#9a78cc" stroke-opacity=".28" stroke-width="2"/>
+    </g>
+    <path d="M0 790 C160 770 300 782 460 772 C620 762 760 780 900 770 C1020 762 1120 774 1200 768 L1200 900 L0 900Z" fill="url(#sand)"/>
+    <path class="foam" d="M0 782 C160 764 300 776 460 766 C620 756 760 774 900 764 C1020 756 1120 768 1200 762" fill="none" stroke="#f4efe6" stroke-opacity=".5" stroke-width="2"/>
+    <g fill="#07050b" transform="translate(-58 18) scale(1)">
+      <path d="M820 900 C818 820 812 740 806 660 C802 610 800 570 806 524 L816 524 C812 570 814 612 818 660 C824 740 832 820 836 900Z"/>
+      <g class="sway">
+        <path d="M811 524 C770 500 730 502 690 528 C730 512 770 514 811 530Z"/>
+        <path d="M811 524 C780 470 740 450 700 452 C742 464 776 488 807 530Z"/>
+        <path d="M811 524 C820 470 850 440 892 432 C858 454 832 484 815 530Z"/>
+        <path d="M811 524 C860 500 905 506 940 534 C900 518 860 518 814 532Z"/>
+        <path d="M811 524 C840 540 866 572 876 612 C856 580 834 556 810 534Z"/>
+        <path d="M811 524 C786 544 766 574 760 612 C776 580 794 558 812 534Z"/>
+        <circle cx="806" cy="534" r="7"/><circle cx="817" cy="536" r="6"/>
+      </g>
+    </g>
+  </svg>
+
+  <div class="topbar">
+    <span class="date" id="today"></span>
+    <button class="sound" id="sound" aria-pressed="false" aria-label="Ocean sound">
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>
+      <span id="soundtx">Sound off</span>
+    </button>
+  </div>
+
+  <div class="title">
+    <h1 class="name">Lacey's 2027</h1>
+    <p class="peace">Peace</p>
+    <p class="sub">Your word for the year</p>
+    <div class="stats">
+      <div><b id="left">0</b><span>days left</span></div>
+      <div><b id="streak">0</b><span>day streak</span></div>
+      <div><b id="donepct">0</b><span>done today</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="sec reveal" aria-label="Verse for today">
+    <div class="card verse">
+      <span class="q" aria-hidden="true">&ldquo;</span>
+      <p class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg>Verse for today</p>
+      <blockquote id="vtext"></blockquote>
+      <div class="ref"><b id="vref"></b><span>King James Version</span></div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <div class="head"><h2>Today</h2><small id="weekday"></small></div>
+    <div class="two">
+      <div class="card">
+        <div class="ringwrap">
+          <div class="pring">
+            <svg viewBox="0 0 84 84"><defs><linearGradient id="gg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e2a6"/><stop offset="1" stop-color="#c9a24e"/></linearGradient></defs><circle class="t" cx="42" cy="42" r="36"/><circle class="f" id="ringf" cx="42" cy="42" r="36" stroke="url(#gg2)" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg>
+            <b id="ringn">0</b>
+          </div>
+          <div><strong id="ringmsg">A fresh start</strong><p id="ringsub">Four small habits, one calm day.</p></div>
+        </div>
+        <div class="habits" id="habits"></div>
+        <div class="song" id="songbox">
+          <div class="vinyl" aria-hidden="true"></div>
+          <div style="flex:1"><label for="song">On repeat today</label><input type="text" id="song" placeholder="Tap to add today's song" autocomplete="off" enterkeyhint="done"></div>
+        </div>
+      </div>
+
+      <div class="card calm">
+        <div class="head" style="margin:0;justify-content:center"><h2 style="font-size:32px">Calm corner</h2></div>
+        <p class="sm">Follow the moon. In for four, hold for four, out for four, hold for four.</p>
+        <div class="orb" id="orb">
+          <span class="halo"></span><span class="halo b"></span><span class="halo c"></span>
+          <span class="moon"></span>
+        </div>
+        <p class="ph" id="phase">Ready when you are</p>
+        <button class="btn" id="breathe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="btx">Breathe for one minute</span></button>
+        <p class="count" id="rounds"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <div class="head" style="display:block"><h2>My 2027 goals</h2><p class="lead">Tap a month each time you work on a goal. Watch the pearls fill up.</p></div>
+    <div class="goals" id="goals"></div>
+    <p class="flabel">What matters most this year</p>
+    <div class="focus" id="focus"></div>
+  </section>
+
+  <section class="sec reveal">
+    <div class="two">
+      <div class="card">
+        <div class="mhead">
+          <button class="arrow" id="prev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <h3 id="mname"></h3>
+          <button class="arrow" id="next" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="cal" id="cal"></div>
+        <div class="legend"><span>Fewer</span><i style="background:rgba(217,182,98,.18)"></i><i style="background:rgba(217,182,98,.42)"></i><i style="background:#d9b662"></i><span>All four habits</span></div>
+      </div>
+
+      <div class="card">
+        <div class="head" style="margin-bottom:14px"><h2 style="font-size:32px">Save a little</h2></div>
+        <div class="jarrow">
+          <svg class="jar" viewBox="0 0 96 120" aria-hidden="true">
+            <defs><clipPath id="jc"><path d="M22 30h52c6 0 10 5 10 11v62c0 8-6 13-13 13H25c-7 0-13-5-13-13V41c0-6 4-11 10-11z"/></clipPath>
+            <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e2a6"/><stop offset="1" stop-color="#b98f3e"/></linearGradient></defs>
+            <rect x="26" y="12" width="44" height="14" rx="4" fill="#2a1842" stroke="#d9b662" stroke-opacity=".6"/>
+            <g clip-path="url(#jc)"><rect id="jfill" x="0" y="116" width="96" height="0" fill="url(#gold)"/>
+              <g fill="#fbf1cf" opacity=".5"><circle cx="34" cy="104" r="5"/><circle cx="56" cy="98" r="5"/><circle cx="46" cy="108" r="5"/></g></g>
+            <path d="M22 30h52c6 0 10 5 10 11v62c0 8-6 13-13 13H25c-7 0-13-5-13-13V41c0-6 4-11 10-11z" fill="none" stroke="#d9b662" stroke-opacity=".7" stroke-width="1.6"/>
+            <path d="M24 44v50" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div><p class="big" id="wcount">0</p><p id="wsub">weeks with something put aside, out of 52</p></div>
+        </div>
+        <div class="weeks" id="weeks"></div>
+        <p class="hint">Tap a week when you save. Amounts stay private, in your head.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <div class="head"><h2>Dates to look forward to</h2></div>
+    <div class="card">
+      <ul class="dates" id="dates"></ul>
+      <div class="sheet" id="sheet">
+        <form id="addf">
+          <div class="f"><label for="dname">What is it?</label><input type="text" id="dname" placeholder="A trip, a concert, an exam" autocomplete="off"></div>
+          <div class="f"><label for="ddate">When?</label><input type="date" id="ddate"></div>
+          <button class="btn" type="submit" style="width:100%">Save this date</button>
+        </form>
+      </div>
+      <div class="sheet" id="bsheet">
+        <div class="f"><label for="bday">Your birthday</label><input type="date" id="bday"></div>
+        <button class="btn" id="bsave" style="width:100%">Save my birthday</button>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="addbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add a date</button>
+        <button class="btn" id="ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Add to my calendar</button>
+      </div>
+      <p class="note" id="note" role="status"></p>
+      <p class="hint">Your own dates stay on this phone. The calendar file adds each one with a reminder at 9 PM the evening before.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="orn"><i></i></div>
+  <p class="serif">Made for you, with love</p>
+  <p>Everything you tick or type here stays on this phone.<br>Add this page to your Home Screen to open it like an app.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script>
+{
+const K = "lacey27:";
+const load = (k, d) => { try { const v = localStorage.getItem(K + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const key = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const now = new Date();
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const tk = key(today);
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const ICON = {
+  pray: '<path d="M12 3c0 3-3 4-3 8v6l-3 3h12l-3-3v-6c0-4-3-5-3-8z"/><path d="M12 3v14"/>',
+  moon: '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
+  coin: '<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
+  phone: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M4 4l16 16"/>',
+  wave: '<path d="M3 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+  leaf: '<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l8-8"/>',
+  heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
+  run: '<circle cx="15" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v5M6 11l3-3 4 1 3 4 3 1"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5h6v2M3 13h18"/>',
+  jar: '<path d="M8 3h8v3H8z"/><path d="M7 6h10l1 3v10a2 2 0 01-2 2H8a2 2 0 01-2-2V9z"/><path d="M9 14h6"/>',
+  spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  cake: '<path d="M4 20h16v-7H4z"/><path d="M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 4 0"/><path d="M12 13V9M12 6v.5"/>'
+};
+const A = window.anime && !matchMedia("(prefers-reduced-motion: reduce)").matches ? window.anime : null;
+if (A) document.documentElement.classList.add("anim");
+const pop = el => { if (A && el) A({targets: el, scale: [.35, 1], duration: 900, easing: "easeOutElastic(1, .55)"}); };
+const burst = host => {
+  if (!A || !host) return;
+  const dots = [];
+  for (let i = 0; i < 14; i++) { const d = document.createElement("span"); d.className = "burst"; host.appendChild(d); dots.push(d); }
+  A({targets: dots, translateX: () => A.random(-70, 70), translateY: () => A.random(-70, 70), scale: [1, () => A.random(2, 6) / 10], opacity: [1, 0], duration: () => A.random(900, 1400), easing: "easeOutExpo", complete: () => dots.forEach(d => d.remove())});
+};
+const svg = (n, sw) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw || 1.7}" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+
+/* ---------- sound (made in the browser, nothing recorded) ---------- */
+let ac = null, master = null, ocean = null, soundOn = load("sound", false);
+const ensure = () => {
+  if (!ac) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    ac = new C(); master = ac.createGain(); master.gain.value = .9; master.connect(ac.destination);
+  }
+  if (ac.state === "suspended") ac.resume();
+  return ac;
+};
+const startOcean = () => {
+  if (!ensure() || ocean) return;
+  const len = ac.sampleRate * 4, buf = ac.createBuffer(2, len, ac.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); let last = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + .02 * w) / 1.02; d[i] = last * 3.2; } }
+  const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+  const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 520;
+  const g = ac.createGain(); g.gain.value = 0;
+  const swell = ac.createGain(); swell.gain.value = .5;
+  const lfo = ac.createOscillator(); lfo.frequency.value = .085;
+  const lfoAmt = ac.createGain(); lfoAmt.gain.value = .42; lfo.connect(lfoAmt); lfoAmt.connect(swell.gain);
+  const lfo2 = ac.createOscillator(); lfo2.frequency.value = .085;
+  const lfo2Amt = ac.createGain(); lfo2Amt.gain.value = 380; lfo2.connect(lfo2Amt); lfo2Amt.connect(lp.frequency);
+  src.connect(lp); lp.connect(swell); swell.connect(g); g.connect(master);
+  src.start(); lfo.start(); lfo2.start();
+  g.gain.linearRampToValueAtTime(.55, ac.currentTime + 3);
+  ocean = {src, g, lfo, lfo2};
+};
+const stopOcean = () => {
+  if (!ocean) return; const o = ocean; ocean = null;
+  o.g.gain.cancelScheduledValues(ac.currentTime); o.g.gain.setValueAtTime(o.g.gain.value, ac.currentTime); o.g.gain.linearRampToValueAtTime(0, ac.currentTime + 1.2);
+  setTimeout(() => { try { o.src.stop(); o.lfo.stop(); o.lfo2.stop(); } catch (e) {} }, 1400);
+};
+const chime = (kind) => {
+  if (!soundOn || !ensure()) return;
+  const t = ac.currentTime, notes = kind === "done" ? [784, 988, 1175, 1568] : kind === "tick" ? [1047, 1568] : [392];
+  notes.forEach((f, i) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t + i * .07); g.gain.linearRampToValueAtTime(.16 / (i + 1), t + i * .07 + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, t + i * .07 + 1.6);
+    o.connect(g); g.connect(master); o.start(t + i * .07); o.stop(t + i * .07 + 1.7);
+  });
+};
+const breathTone = (phase) => {
+  if (!soundOn || !ensure()) return;
+  const t = ac.currentTime, base = phase === 0 ? 196 : phase === 2 ? 220 : 0;
+  if (!base) return;
+  [base, base * 1.5].forEach((f, i) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(f, t);
+    o.frequency.linearRampToValueAtTime(phase === 0 ? f * 1.12 : f * .9, t + 4);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07 / (i + 1), t + 1.6); g.gain.linearRampToValueAtTime(0, t + 4);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 4.1);
+  });
+};
+const drawSound = () => {
+  $("sound").setAttribute("aria-pressed", soundOn);
+  $("soundtx").textContent = soundOn ? "Sound on" : "Sound off";
+};
+drawSound();
+$("sound").addEventListener("click", () => {
+  soundOn = !soundOn; save("sound", soundOn); drawSound();
+  if (soundOn) { startOcean(); chime("tick"); } else stopOcean();
+  if (A) A({targets: "#sound svg", scale: [1.4, 1], duration: 700, easing: "easeOutElastic(1, .6)"});
+});
+if (soundOn) {
+  const wake = () => { if (soundOn) startOcean(); removeEventListener("pointerdown", wake); };
+  addEventListener("pointerdown", wake);
+}
+
+/* ---------- stars ---------- */
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let st = "";
+for (let i = 0; i < 150; i++) {
+  const x = rnd() * 1200, y = rnd() * 470, r = rnd() < .9 ? .6 + rnd() * 1 : 1.6 + rnd() * .8;
+  const tw = rnd() < .35 ? ` class="tw" style="animation-delay:-${(rnd() * 4).toFixed(2)}s"` : ` opacity="${(.3 + rnd() * .6).toFixed(2)}"`;
+  st += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#f4efe6"${tw}/>`;
+}
+$("stars").innerHTML = st;
+let rf = "";
+for (let i = 0; i < 46; i++) {
+  const t = i / 45, y = 526 + t * 250, spread = 10 + t * 70, w = 8 + rnd() * (12 + t * 70);
+  const x = 700 + (rnd() - .5) * spread - w / 2;
+  rf += `<path class="shim" style="animation-delay:-${(rnd() * 3.5).toFixed(2)}s" d="M${x.toFixed(1)} ${y.toFixed(1)}h${w.toFixed(1)}" stroke-width="${(1.4 + t * 2.2).toFixed(1)}" opacity="${(.9 - t * .55).toFixed(2)}"/>`;
+}
+$("refl").innerHTML = rf;
+
+/* ---------- header ---------- */
+$("today").textContent = today.toLocaleDateString(undefined, {weekday: "short", day: "numeric", month: "long"});
+$("weekday").textContent = today.toLocaleDateString(undefined, {weekday: "long", day: "numeric", month: "long"});
+$("left").textContent = Math.max(0, Math.round((new Date(2027, 11, 31) - today) / 864e5));
+
+/* ---------- verse ---------- */
+const VERSES = [
+ ["Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.","John 14:27"],
+ ["Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.","Isaiah 26:3"],
+ ["Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.","Philippians 4:6-7"],
+ ["Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.","Psalm 46:10"],
+ ["Come unto me, all ye that labour and are heavy laden, and I will give you rest.","Matthew 11:28"],
+ ["I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.","Psalm 4:8"],
+ ["He that is slow to anger is better than the mighty; and he that ruleth his spirit than he that taketh a city.","Proverbs 16:32"],
+ ["A fool uttereth all his mind: but a wise man keepeth it in till afterwards.","Proverbs 29:11"],
+ ["Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath.","James 1:19"],
+ ["For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.","2 Timothy 1:7"],
+ ["And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful.","Colossians 3:15"],
+ ["Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.","Isaiah 41:10"],
+ ["And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.","Romans 12:2"],
+ ["Keep thy heart with all diligence; for out of it are the issues of life.","Proverbs 4:23"],
+ ["Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.","Psalm 55:22"],
+ ["Casting all your care upon him; for he careth for you.","1 Peter 5:7"],
+ ["I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth.","Psalm 121:1-2"],
+ ["The LORD bless thee, and keep thee: the LORD make his face shine upon thee, and be gracious unto thee: the LORD lift up his countenance upon thee, and give thee peace.","Numbers 6:24-26"],
+ ["Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.","Romans 15:13"],
+ ["Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.","Proverbs 3:5-6"],
+ ["For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.","Jeremiah 29:11"],
+ ["It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.","Lamentations 3:22-23"],
+ ["To every thing there is a season, and a time to every purpose under the heaven.","Ecclesiastes 3:1"],
+ ["So teach us to number our days, that we may apply our hearts unto wisdom.","Psalm 90:12"],
+ ["Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.","Joshua 1:9"],
+ ["But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.","Isaiah 40:31"],
+ ["Now the Lord of peace himself give you peace always by all means. The Lord be with you all.","2 Thessalonians 3:16"],
+ ["There is treasure to be desired and oil in the dwelling of the wise; but a foolish man spendeth it up.","Proverbs 21:20"],
+ ["The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters.","Psalm 23:1-2"]
+];
+const doy = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 864e5);
+const v = VERSES[doy % VERSES.length];
+$("vtext").textContent = v[0]; $("vref").textContent = v[1];
+
+/* ---------- habits ---------- */
+const HABITS = [["Prayer or devotion", "A quiet moment with God", "pray"], ["Sleep on time", "Rest is part of peace", "moon"], ["Save a little", "Anything counts", "coin"], ["Less screen time", "Look up, breathe out", "phone"]];
+let log = load("habits", {});
+const streak = () => { let n = 0; const d = new Date(today); if (!(log[key(d)] || []).length) d.setDate(d.getDate() - 1); while ((log[key(d)] || []).length) { n++; d.setDate(d.getDate() - 1); } return n; };
+const MSG = [["A fresh start", "Four small habits, one calm day."], ["A good beginning", "One done. Keep the calm going."], ["Halfway there", "Two down, two to go."], ["Nearly there", "One more and today is complete."], ["A complete day", "All four done. Well done, Lacey."]];
+const drawHabits = () => {
+  const done = log[tk] || [];
+  $("habits").innerHTML = HABITS.map((h, i) => `<button class="habit" data-i="${i}" aria-pressed="${done.includes(i)}"><span class="ic">${svg(h[2])}</span><span class="tx">${h[0]}<small>${h[1]}</small></span><span class="ck">${svg("check", 3)}</span></button>`).join("");
+  const n = done.length;
+  $("ringf").style.strokeDashoffset = 226.2 * (1 - n / 4);
+  $("ringn").textContent = n + "/4";
+  $("ringmsg").textContent = MSG[n][0]; $("ringsub").textContent = MSG[n][1];
+  $("streak").textContent = streak();
+  $("donepct").textContent = n + "/4";
+};
+$("habits").addEventListener("click", e => {
+  const b = e.target.closest(".habit"); if (!b) return;
+  const i = +b.dataset.i, done = new Set(log[tk] || []);
+  const adding = !done.has(i);
+  adding ? done.add(i) : done.delete(i);
+  log[tk] = [...done]; if (!log[tk].length) delete log[tk];
+  save("habits", log); drawHabits(); drawCal();
+  chime(adding ? (done.size === 4 ? "done" : "tick") : "untick");
+  if (adding) { const nb = document.querySelector(`.habit[data-i="${i}"]`); pop(nb && nb.querySelector(".ck")); if (A && nb) A({targets: nb.querySelector(".ic"), rotate: [-12, 0], duration: 800, easing: "easeOutElastic(1, .5)"}); }
+  if (A) A({targets: "#ringn", scale: [1.3, 1], duration: 700, easing: "easeOutBack"});
+  if (adding && done.size === 4) burst(document.querySelector(".pring"));
+});
+const songs = load("songs", {});
+$("song").value = songs[tk] || "";
+const songState = () => $("songbox").classList.toggle("playing", !!$("song").value.trim());
+songState();
+$("song").addEventListener("input", e => { songs[tk] = e.target.value; save("songs", songs); songState(); });
+
+/* ---------- calm corner ---------- */
+let timer = null, step = 0;
+const PH = ["Breathe in", "Hold", "Breathe out", "Hold"];
+const calm = load("calm", {});
+const showRounds = () => { const n = calm[tk] || 0; $("rounds").textContent = n ? `${n} ${n === 1 ? "round" : "rounds"} of calm today` : "Four rounds take about a minute"; };
+showRounds();
+const stopBreath = (msg) => {
+  if (A) A({targets: ".orb .halo", scale: 1, duration: 1200, easing: "easeOutSine"}); clearInterval(timer); timer = null; $("btx").textContent = "Breathe for one minute"; $("phase").textContent = msg || "Ready when you are"; $("orb").classList.remove("big"); };
+const tick = () => {
+  if (step >= 16) { calm[tk] = (calm[tk] || 0) + 1; save("calm", calm); showRounds(); stopBreath("Peace be with you"); chime("done"); return; }
+  const p = step % 4;
+  $("phase").textContent = PH[p];
+  if (p === 0) $("orb").classList.add("big");
+  if (p === 2) $("orb").classList.remove("big");
+  if (A && (p === 0 || p === 2)) A({targets: ".orb .halo", scale: p === 0 ? 1.12 : 1, duration: 4000, delay: A.stagger(180), easing: "easeInOutSine"});
+  breathTone(p);
+  if (p === 0 && step > 0) { calm[tk] = (calm[tk] || 0) + 1; save("calm", calm); showRounds(); }
+  step++;
+};
+$("breathe").addEventListener("click", () => {
+  if (timer) return stopBreath();
+  ensure(); step = 0; $("btx").textContent = "Stop"; tick(); timer = setInterval(tick, 4000);
+});
+
+/* ---------- goals ---------- */
+const GOALS = [["Stay calm in every situation", "wave"], ["Learn to detach", "leaf"], ["Control my emotions and thoughts", "heart"]];
+let gl = load("goals", {});
+const curM = today.getFullYear() === 2027 ? today.getMonth() : -1;
+const drawGoals = () => {
+  $("goals").innerHTML = GOALS.map((g, gi) => {
+    const m = gl[gi] || [];
+    return `<div class="card goal"><span class="gi">${svg(g[1])}</span><h3>${g[0]}</h3><p class="pct">${m.length ? m.length + " of 12 months" : "Your first month starts now"}</p><div class="pearls">${MON.map((mn, mi) => `<button class="pearl${mi === curM ? " now" : ""}" data-g="${gi}" data-m="${mi}" aria-pressed="${m.includes(mi)}" aria-label="${g[0]}, ${mn}"></button>`).join("")}</div><div class="mlabels">${MON.map(x => `<span>${x[0]}</span>`).join("")}</div></div>`;
+  }).join("");
+};
+$("goals").addEventListener("click", e => {
+  const b = e.target.closest(".pearl"); if (!b) return;
+  const gi = b.dataset.g, mi = +b.dataset.m, s = new Set(gl[gi] || []);
+  const adding = !s.has(mi); adding ? s.add(mi) : s.delete(mi);
+  gl[gi] = [...s]; save("goals", gl); drawGoals(); chime(adding ? "tick" : "untick");
+  if (adding) pop(document.querySelector(`.pearl[data-g="${gi}"][data-m="${mi}"]`));
+});
+$("focus").innerHTML = [["Health and fitness", "run"], ["Work and career", "brief"], ["Saving habits", "jar"], ["Starting something new", "spark"]].map(f => `<div class="fo">${svg(f[1])}<span>${f[0]}</span></div>`).join("");
+
+/* ---------- month ---------- */
+let view = new Date(today.getFullYear(), today.getMonth(), 1);
+const drawCal = () => {
+  $("mname").textContent = view.toLocaleDateString(undefined, {month: "long", year: "numeric"});
+  const first = (view.getDay() + 6) % 7, days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+  let h = ["M","T","W","T","F","S","S"].map(d => `<span class="h">${d}</span>`).join("") + "<span></span>".repeat(first);
+  for (let d = 1; d <= days; d++) {
+    const dt = new Date(view.getFullYear(), view.getMonth(), d), n = (log[key(dt)] || []).length;
+    const lv = n === 0 ? "" : n >= 4 ? " l3" : n >= 2 ? " l2" : " l1";
+    h += `<span class="day${lv}${key(dt) === tk ? " today" : ""}">${d}</span>`;
+  }
+  $("cal").innerHTML = h;
+};
+$("prev").addEventListener("click", () => { view.setMonth(view.getMonth() - 1); drawCal(); });
+$("next").addEventListener("click", () => { view.setMonth(view.getMonth() + 1); drawCal(); });
+
+/* ---------- savings ---------- */
+let wk = load("weeks", []);
+const thisWeek = today.getFullYear() === 2027 ? Math.min(52, Math.floor((today - new Date(2027, 0, 1)) / 6048e5) + 1) : 0;
+const drawWeeks = () => {
+  let h = "";
+  for (let w = 1; w <= 52; w++) h += `<button class="wk${w === thisWeek ? " now" : ""}" data-w="${w}" aria-pressed="${wk.includes(w)}" aria-label="Week ${w}"></button>`;
+  $("weeks").innerHTML = h;
+  $("wcount").textContent = wk.length;
+  const f = Math.min(1, wk.length / 52), hgt = 86 * f;
+  if (A && drawWeeks.ran) A({targets: "#jfill", y: 116 - hgt, height: hgt, duration: 1100, easing: "easeOutCubic"});
+  else { $("jfill").setAttribute("y", 116 - hgt); $("jfill").setAttribute("height", hgt); }
+  drawWeeks.ran = true;
+};
+$("weeks").addEventListener("click", e => {
+  const b = e.target.closest(".wk"); if (!b) return;
+  const w = +b.dataset.w, s = new Set(wk); const adding = !s.has(w);
+  adding ? s.add(w) : s.delete(w); wk = [...s]; save("weeks", wk); drawWeeks(); chime(adding ? "tick" : "untick");
+  if (adding) { pop(document.querySelector(`.wk[data-w="${w}"]`)); if (A) A({targets: "#wcount", scale: [1.3, 1], duration: 700, easing: "easeOutBack"}); }
+});
+
+/* ---------- dates ---------- */
+let dates = load("dates", []);
+let bday = load("bday", "");
+const FIXED = [["Valentine's Day", 1, 14], ["Halfway through 2027", 6, 2], ["Christmas Day", 11, 25], ["New Year's Eve", 11, 31]];
+const nextOf = (m, d) => { let n = new Date(today.getFullYear(), m, d); if (n < today) n.setFullYear(n.getFullYear() + 1); return n; };
+const items = () => {
+  const list = dates.map((d, i) => ({name: d.name, date: parse(d.date), i, kind: "mine"}));
+  if (bday) { const b = parse(bday); list.push({name: "My birthday", date: nextOf(b.getMonth(), b.getDate()), i: -1, kind: "bday", yearly: true}); }
+  FIXED.forEach(f => { const d = new Date(2027, f[1], f[2]); if (d >= today) list.push({name: f[0], date: d, i: -1, kind: "fixed"}); });
+  return list.filter(x => x.date >= today).sort((a, b) => a.date - b.date);
+};
+const drawDates = () => {
+  const list = items();
+  let h = "";
+  if (!bday) h += `<li class="dt bd"><span class="dd" style="color:var(--gold)">${svg("cake")}</span><span class="tx">Add your birthday<small>It stays on this phone only</small></span><button class="btn ghost" id="bopen" style="min-height:40px;padding:0 16px;font-size:14px">Add</button></li>`;
+  h += list.map(it => {
+    const n = Math.round((it.date - today) / 864e5);
+    const lbl = n === 0 ? "<b>Today</b>" : n === 1 ? "<b>1</b>day" : `<b>${n}</b>days`;
+    return `<li class="dt${it.kind === "mine" || it.kind === "bday" ? " mine" : ""}"><span class="dd"><b>${it.date.getDate()}</b><span>${MON[it.date.getMonth()]}</span></span><span class="tx">${esc(it.name)}<small>${it.date.toLocaleDateString(undefined, {weekday: "long"})}${it.kind === "bday" ? " · every year" : ""}</small></span><span class="n">${lbl}</span>${it.kind === "mine" ? `<button class="x" data-i="${it.i}" aria-label="Remove ${esc(it.name)}">${svg("x", 2)}</button>` : ""}</li>`;
+  }).join("");
+  $("dates").innerHTML = h;
+  const bo = $("bopen"); if (bo) bo.addEventListener("click", () => { $("bsheet").classList.toggle("open"); $("sheet").classList.remove("open"); });
+};
+$("addbtn").addEventListener("click", () => { $("sheet").classList.toggle("open"); $("bsheet").classList.remove("open"); if ($("sheet").classList.contains("open")) $("dname").focus(); });
+$("bday").value = bday;
+$("bsave").addEventListener("click", () => { if (!$("bday").value) { $("note").textContent = "Pick the date first."; return; } bday = $("bday").value; save("bday", bday); $("bsheet").classList.remove("open"); $("note").textContent = "Birthday saved on this phone."; chime("done"); drawDates(); });
+$("addf").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("dname").value.trim(), date = $("ddate").value;
+  if (!name || !date) { $("note").textContent = "Add a name and a date first."; return; }
+  if (parse(date) < today) { $("note").textContent = "Pick a date that's still to come."; return; }
+  dates.push({name, date}); save("dates", dates);
+  $("dname").value = ""; $("ddate").value = ""; $("sheet").classList.remove("open");
+  $("note").textContent = "Saved. It's in your list."; chime("done"); drawDates();
+  if (A) A({targets: "#dates .dt", opacity: [0, 1], translateY: [12, 0], delay: A.stagger(60), duration: 700, easing: "easeOutCubic"});
+});
+$("dates").addEventListener("click", e => {
+  const b = e.target.closest(".x"); if (!b) return;
+  dates.splice(+b.dataset.i, 1); save("dates", dates); drawDates();
+});
+
+/* ---------- calendar file ---------- */
+let dlcap = null;
+if (window.claude?.use) window.claude.use("downloads").then(d => { dlcap = d; }).catch(() => {});
+const icsDate = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+const icsText = s => String(s).replace(/\\/g, "\\\\").replace(/[,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+$("ics").addEventListener("click", async () => {
+  const list = items();
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  const ev = list.map((it, n) => {
+    const e2 = new Date(it.date); e2.setDate(e2.getDate() + 1);
+    return ["BEGIN:VEVENT", "UID:lacey2027-" + icsDate(it.date) + "-" + n + "@planner", "DTSTAMP:" + stamp,
+      "DTSTART;VALUE=DATE:" + icsDate(it.date), "DTEND;VALUE=DATE:" + icsDate(e2), "SUMMARY:" + icsText(it.name),
+      it.yearly ? "RRULE:FREQ=YEARLY" : "",
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(it.name) + " is tomorrow", "TRIGGER:-PT3H", "END:VALARM",
+      "END:VEVENT"].filter(Boolean).join("\r\n");
+  });
+  const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Lacey 2027//Planner//EN", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].join("\r\n");
+  const done = "Open the file and choose Add All to put " + list.length + (list.length === 1 ? " date" : " dates") + " in your calendar.";
+  if (dlcap) {
+    try { await dlcap.save({filename: "lacey-2027-dates.ics", data: body}); $("note").textContent = done; }
+    catch (e) { $("note").textContent = "The calendar file wasn't saved. Try again."; }
+    return;
+  }
+  try {
+    const url = URL.createObjectURL(new Blob([body], {type: "text/calendar"}));
+    const a = document.createElement("a"); a.href = url; a.download = "lacey-2027-dates.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    $("note").textContent = done;
+  } catch (e) { $("note").textContent = "Your browser blocked the calendar file. Try again in Safari or Chrome."; }
+});
+
+/* ---------- reveal on scroll ---------- */
+const enter = el => {
+  el.classList.add("in");
+  if (!A) return;
+  A({targets: el, opacity: [0, 1], translateY: [34, 0], duration: 1100, easing: "easeOutCubic"});
+  A({targets: el.querySelectorAll(".habit, .fo, .dt, .goal, .song"), opacity: [0, 1], translateY: [16, 0], delay: A.stagger(80, {start: 200}), duration: 800, easing: "easeOutCubic"});
+  A({targets: el.querySelectorAll(".pearl"), scale: [0, 1], delay: A.stagger(28, {start: 450}), duration: 700, easing: "easeOutBack"});
+  A({targets: el.querySelectorAll(".wk"), scale: [0, 1], delay: A.stagger(22, {grid: [13, 4], from: "center", start: 300}), duration: 600, easing: "easeOutBack"});
+  A({targets: el.querySelectorAll(".day"), opacity: [0, 1], scale: [.6, 1], delay: A.stagger(10, {start: 250}), duration: 500, easing: "easeOutQuad"});
+  A({targets: el.querySelectorAll(".orb .moon"), opacity: [0, 1], duration: 1400, easing: "easeOutSine"});
+  A({targets: el.querySelectorAll("blockquote"), opacity: [0, 1], translateY: [12, 0], duration: 1400, delay: 250, easing: "easeOutCubic"});
+};
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { enter(x.target); io.unobserve(x.target); } }), {threshold: .12}) : null;
+document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+if (A) {
+  A.timeline({easing: "easeOutExpo"})
+    .add({targets: ".topbar", opacity: [0, 1], translateY: [-14, 0], duration: 900})
+    .add({targets: ".name", opacity: [0, 1], translateY: [26, 0], duration: 1200}, 200)
+    .add({targets: ".peace", opacity: [0, 1], translateY: [46, 0], scale: [.95, 1], duration: 1800}, 380)
+    .add({targets: ".sub", opacity: [0, 1], translateY: [16, 0], duration: 1000}, 900)
+    .add({targets: ".stats div", opacity: [0, 1], translateY: [22, 0], delay: A.stagger(120), duration: 1100}, 1000);
+  const left = +$("left").textContent, c = {v: 0};
+  A({targets: c, v: left, round: 1, duration: 1800, delay: 1100, easing: "easeOutExpo", update: () => { $("left").textContent = c.v; }});
+  A({targets: "#halo1", opacity: [.7, 1], duration: 4200, direction: "alternate", loop: true, easing: "easeInOutSine"});
+  A({targets: "#stars", opacity: [0, 1], duration: 2600, easing: "easeOutSine"});
+}
+
+drawHabits(); drawGoals(); drawCal(); drawWeeks(); drawDates();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#dname,#ddate').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
