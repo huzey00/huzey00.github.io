@@ -277,6 +277,8 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
 .clipword{cursor:pointer;display:inline-block;padding-right:.08em;transition:text-shadow .3s var(--ease)}
 .clipword.playing{text-shadow:0 0 28px rgba(217,182,98,.55)}
 .clipword:focus-visible{outline:2px solid var(--text);outline-offset:6px;border-radius:var(--r1)}
+.meme{position:absolute;right:16px;bottom:calc(100% - 8px);width:min(44vw,210px);height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);opacity:0;transform:translateY(14px) scale(.6) rotate(-8deg);transform-origin:50% 100%;transition:opacity .2s var(--ease),transform .32s cubic-bezier(.2,.9,.3,1.15)}
+.meme.show{opacity:1;transform:none}
 
 /* numbers: Jost's lining figures read cleanly at size */
 .stats b,.pring b,.metric b,.big3 b,.tally b,.jarrow .big,.dt .dd b,.dt .n b{font-family:Jost,system-ui,sans-serif;font-weight:400;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
@@ -294,7 +296,7 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
 @keyframes foam{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-6px);opacity:.9}}
 .sway{transform-origin:812px 520px;animation:sway 9s ease-in-out infinite alternate}
 @keyframes sway{to{transform:rotate(1.2deg)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.meme{transform:none;transition:opacity .3s linear!important}}
 </style>
 </head>
 <body>
@@ -363,6 +365,7 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
     <h1 class="name">Lacey's 2027</h1>
     <p class="peace clipword" id="peacebtn" role="button" tabindex="0" aria-label="Peace. Tap to play La Peace">Peace</p>
     <audio id="lapeace" src="audio/la-peace.mp3" preload="auto"></audio>
+    <img class="meme" id="lapeacepic" src="img/la-peace.webp" width="420" height="299" alt="" aria-hidden="true" decoding="async">
     <p class="sub">Your word for the year</p>
     <div class="stats">
       <div><b id="left">0</b><span>days left</span></div>
@@ -636,7 +639,8 @@ if (soundOn) {
 {
   const clip = $("lapeace"), taps = [$("moonbtn"), $("peacebtn")];
   let ducked = false;
-  const mark = on => taps.forEach(t => t.classList.toggle("playing", on));
+  const pic = $("lapeacepic");
+  const mark = on => { taps.forEach(t => t.classList.toggle("playing", on)); pic.classList.toggle("show", on); };
   const duck = () => { if (ocean && ac && !ducked) { ducked = true; ocean.g.gain.cancelScheduledValues(ac.currentTime); ocean.g.gain.setValueAtTime(ocean.g.gain.value, ac.currentTime); ocean.g.gain.linearRampToValueAtTime(0, ac.currentTime + .15); } };
   const unduck = () => { mark(false); if (ducked && ocean && ac) { ocean.g.gain.cancelScheduledValues(ac.currentTime); ocean.g.gain.setValueAtTime(0, ac.currentTime); ocean.g.gain.linearRampToValueAtTime(.55, ac.currentTime + 1.2); } ducked = false; };
   const play = () => {
