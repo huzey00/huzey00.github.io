@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zabe 2027">
+<meta name="robots" content="noindex, nofollow">
+<title>Zabe's 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230c0a10%22/%3E%3Ccircle cx=%2232%22 cy=%2230%22 r=%2216%22 fill=%22%23d9b662%22/%3E%3Cpath d=%22M12 48h40M18 54h28%22 stroke=%22%23d9b662%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/planner.css">
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============ FILL THIS IN FOR EACH FRIEND (see README.md) ============ */
+window.PLANNER = {
+  name: "Zabe",
+  word: "Growth",
+  wordSub: "With peace and love, all through 2027",
+  slug: "grace",
+  storageKey: "grace27:",
+  scene: "fireworks",               // fireworks over a lake at night (she loves fireworks and nature)
+
+  // Her colours: black, white, emerald, wine and nude. Clean and simple, dark.
+  colors: {bg: "#0a0d0c", surface: "#121816", raised: "#1a2220", plum: "#123d30", accent: "#e2c2a4", "accent-ink": "#2a1a12", outline: "#6f8a80", text: "#f5f3ef", "text-muted": "#b5bfba", "text-faint": "#9aa6a0"},
+
+  habits: [["Exercise", "Move your body", "run"], ["Read", "A few pages count", "book"], ["Save a little", "Anything counts", "coin"]],
+
+  goals: [{title: "Change my environment", icon: "home", track: "months"}, {title: "Financial stability", icon: "coin", track: "months"}, {title: "Travel", icon: "plane", track: "months"}],
+  goalsLead: "Tap the month each time you move one of these forward.",
+
+  focus: [["Health and fitness", "run"], ["Work and career", "brief"], ["Saving and money", "jar"], ["Travel", "plane"], ["Starting something new", "spark"]],
+  visionCards: [["heart", "Love"], ["wave", "Peace"]],
+
+  // Counting down to the next time she and Zay meet. Change the date here.
+  countdown: {date: "2027-03-06", label: "Days until you see Zay", arrived: "Today's the day. Enjoy every minute.", after: "Here's to the next one"},
+
+  backupReminder: {day: "SU", time: "20:00"},   // weekly "Back up your planner" reminder in the calendar file
+  // Savings pots: the page works out how much to put in every two weeks. She can change amounts and dates on the page.
+  pots: [{id: "million", name: "One million naira", icon: "coin", target: 1000000, due: "2027-12-31"}, {id: "rent", name: "Rent", icon: "home"}],
+  currency: "₦", locale: "en-NG",
+  sleep: {whisper: "audio/goodnight-whisper.mp3", whisperLabel: "Goodnight whisper"},   // Sleep corner: rain, fire and tapping loops, plus a whispered goodnight
+  respond: false,
+  letGo: false,
+  savings: true,
+  verse: "quotes",
+  verseLabel: "A few words for today",
+  quotes: [
+    ["Small steps every day still add up to a long way.", "For Zabe"],
+    ["You are allowed to grow slowly. You are still growing.", "For Zabe"],
+    ["New places, new people, the same brave you.", "For Zabe"],
+    ["Peace is not the absence of noise. It is a steady heart inside it.", "For Zabe"],
+    ["Save a little, read a little, move a little. Tomorrow you will thank you.", "For Zabe"],
+    ["Love the version of you that is still figuring it out.", "For Zabe"],
+    ["A change of scenery can start with a change of thought.", "For Zabe"],
+    ["Rest is part of the work, not a break from it.", "For Zabe"],
+    ["Big dreams are built on ordinary Tuesdays.", "For Zabe"],
+    ["Be gentle with yourself today. You are doing better than you think.", "For Zabe"],
+    ["Every page you read is a door you open.", "For Zabe"],
+    ["Let today be simple, clean and enough.", "For Zabe"],
+    ["Leave room for wonder. Fireworks never ask permission to shine.", "For Zabe"],
+    ["Growth, peace and love. One day at a time.", "For Zabe"]
+  ],
+  verseHabit: null,
+  calmDone: "Well done, Zabe",
+  feelings: ["Happy", "Grateful", "Calm", "Excited", "Tired", "Stressed", "Anxious", "Sad"],
+  fixedDates: [["Valentine's Day", "2027-02-14"], ["Halfway through 2027", "2027-07-02"], ["Christmas Day", "2027-12-25"], ["New Year's Eve", "2027-12-31"]],
+  photos: []
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script src="../assets/planner.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#dname,#ddate').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

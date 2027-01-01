@@ -355,6 +355,40 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .md-n.due::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle}
 .md-b{display:flex;gap:10px;margin-top:12px}
 .md-b .btn{flex:1}
+
+/* savings pots */
+.pots{display:grid;gap:16px}
+@media(min-width:880px){.pots{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.pot-h{display:flex;gap:14px;align-items:center}
+.pot-h .gi{width:40px;height:40px;flex:none;border-radius:var(--r1);display:grid;place-items:center;background:var(--plum);color:var(--text)}
+.pot-h .gi svg{width:22px;height:22px}
+.pot-h h3{font-size:26px;line-height:1.1}
+.pot-sub{font-size:14.5px;color:var(--text-muted);margin-top:2px}
+.pot-bar{height:12px;border-radius:999px;background:var(--raised);overflow:hidden;margin-top:18px}
+.pot-bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .4s var(--ease)}
+.pot-nums{display:flex;justify-content:space-between;margin-top:8px;font-size:15px;color:var(--text-muted)}
+.pot-nums b{color:var(--text);font-weight:500}
+.pot-plan{margin-top:16px;padding:14px;border-radius:var(--r2);background:var(--raised)}
+.pot-plan b{display:block;font-family:Jost,system-ui,sans-serif;font-weight:400;font-size:34px;line-height:1.05;color:var(--text);font-variant-numeric:lining-nums tabular-nums}
+.pot-plan span{font-size:14.5px;color:var(--text-muted)}
+.pot-done{margin-top:14px;color:var(--text)}
+.pot-add{display:flex;gap:8px;margin-top:14px}
+.pot-add[hidden],.pot-set[hidden]{display:none}
+.pot-add input,.pot-set input{flex:1;height:50px;padding:0 14px;border-radius:var(--r2);border:1px solid var(--outline);background:var(--bg);font-size:17px;color:var(--text);color-scheme:dark;width:100%}
+.pot-add .btn{min-height:50px}
+.pot-log{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.pot-log li{display:flex;justify-content:space-between;font-size:14.5px;color:var(--text-muted)}
+.pot-log b{color:var(--text);font-weight:500}
+.pot-edit{margin-top:12px;min-height:44px;border:0;background:transparent;color:var(--text-muted);text-decoration:underline;text-underline-offset:3px;padding:0;font-size:15px}
+.pot-set{display:grid;gap:12px;margin-top:8px}
+.pot-set label{display:grid;gap:6px;font-size:14px;color:var(--text-muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* sleep corner inside the calm corner */
+.sleep{width:100%;margin-top:22px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:12px}
+.sleep h3{font-size:28px}
+.sleep .chipset{justify-content:center}
+.sleep .btn.ghost{margin-top:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* vision board (only shows when a page lists photos) */

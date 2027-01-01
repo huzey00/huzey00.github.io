@@ -178,6 +178,19 @@ ${C.letGo ? `      <div class="card letgo" id="letgo">
         <p class="ph" id="phase">Ready when you are</p>
         <button class="btn" id="breathe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="btx">Breathe for one minute</span></button>
         <p class="count" id="rounds"></p>
+${C.sleep ? `        <div class="sleep" id="sleep">
+          <h3>Sleep corner</h3>
+          <p class="sm">Pick one or more sounds and a timer. They fade out gently when the timer ends.</p>
+          <div class="chipset sl-snd" role="group" aria-label="Sleep sounds">
+            <button class="ch" data-s="rain" aria-pressed="false">Soft rain</button><button class="ch" data-s="fire" aria-pressed="false">Crackling fire</button><button class="ch" data-s="tap" aria-pressed="false">Light tapping</button><button class="ch" data-s="brush" aria-pressed="false">Soft brushing</button><button class="ch" data-s="pages" aria-pressed="false">Pages turning</button><button class="ch" data-s="waves" aria-pressed="false">Ocean waves</button><button class="ch" data-s="crickets" aria-pressed="false">Night crickets</button><button class="ch" data-s="chimes" aria-pressed="false">Wind chimes</button>
+          </div>
+          <div class="chipset sl-tm" role="group" aria-label="Sleep timer">
+            <button class="ch" data-m="15" aria-pressed="false">15 min</button><button class="ch" data-m="30" aria-pressed="true">30 min</button><button class="ch" data-m="60" aria-pressed="false">1 hour</button>
+          </div>
+          <button class="btn" id="slbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="sltx">Start sleep sounds</span></button>
+          <p class="count" id="slnote" role="status"></p>
+          ${C.sleep.whisper ? `<button class="btn ghost" id="whbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><span>${e(C.sleep.whisperLabel || "Goodnight whisper")}</span></button><audio id="whaud" src="${e(C.sleep.whisper)}" preload="none"></audio>` : ""}
+        </div>` : ""}
       </div>
     </div>
   </section>
@@ -243,6 +256,10 @@ ${C.savings ? `<div class="panel" id="p-savings" role="tabpanel" aria-label="Sav
       </div>
     </div>
   </section>
+${(C.pots || []).length ? `  <section class="sec">
+    <div class="head" style="display:block"><h2>Savings pots</h2><p class="lead">Each pot works out how much to put in every two weeks to reach it on time. Amounts stay on this phone.</p></div>
+    <div class="pots" id="pots"></div>
+  </section>` : ""}
 </div>` : ""}
 <div class="panel" id="p-vision" role="tabpanel" aria-label="Vision" hidden>
   <section class="sec">
@@ -808,6 +825,127 @@ if (C.countdown && $("countcard")) {
     $("ccunit").textContent = days > 0 ? (days === 1 ? "day" : "days") + (hrs ? " " + hrs + " h" : "") : (hrs === 1 ? "hour" : "hours");
   };
   tick(); setInterval(tick, 60000);
+}
+
+/* ---------- sleep corner: gentle loops made in the browser, with a fade-out timer ---------- */
+if (C.sleep && $("sleep")) {
+  let sl = Object.assign({snd: ["rain"], min: 30}, load("sleep", {}));
+  let play = null, endT = null, tickT = null;
+  const bufs = {};
+  const make = kind => {
+    if (bufs[kind]) return bufs[kind];
+    const sr = ac.sampleRate, len = sr * ({tap: 9, waves: 16, chimes: 12, pages: 10, crickets: 8, brush: 8}[kind] || 6), b = ac.createBuffer(2, len, sr);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = b.getChannelData(ch); let br = 0, p1 = 0, p2 = 0;
+      if (kind === "rain") { for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; p1 = .97 * p1 + .03 * w; p2 = .6 * p2 + .4 * w; d[i] = (p2 - p1) * .9 + (Math.random() < .0009 ? (Math.random() - .5) * .6 : 0); } }
+      if (kind === "fire") { for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; br = (br + .02 * w) / 1.02; d[i] = br * 2.2; }
+        let t = 0; while (t < len) { t += Math.floor(sr * (.03 + Math.random() * .35)); const n = Math.floor(sr * (.002 + Math.random() * .01)), a = .25 + Math.random() * .6; for (let k = 0; k < n && t + k < len; k++) d[t + k] += (Math.random() * 2 - 1) * a * Math.exp(-k / (n / 4)); } }
+      if (kind === "brush") { let t = 0; while (t < len) { const n = Math.floor(sr * (.35 + Math.random() * .4)), a = .35 + Math.random() * .25; let lp = 0; for (let k = 0; k < n && t + k < len; k++) { const env = Math.sin(Math.PI * k / n) ** 2; lp = .82 * lp + .18 * (Math.random() * 2 - 1); d[t + k] += lp * a * env * 2; } t += n + Math.floor(sr * (.05 + Math.random() * .25)); } }
+      if (kind === "pages") { let t = Math.floor(sr * Math.random()); while (t < len) { const n = Math.floor(sr * (.5 + Math.random() * .3)), a = .3 + Math.random() * .2; let hp = 0, prev = 0; for (let k = 0; k < n && t + k < len; k++) { const x = k / n, env = x < .15 ? x / .15 : Math.exp(-(x - .15) * 4), w = Math.random() * 2 - 1; hp = .6 * (hp + w - prev); prev = w; d[t + k] += hp * a * env * (.6 + .4 * Math.sin(k / sr * 90)); } t += Math.floor(sr * (2.8 + Math.random() * 3)); } }
+      if (kind === "waves") { let br = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; br = (br + .02 * w) / 1.02; const ph = (i / len) * 2 * Math.PI * 2 + ch * .4, sw = .18 + .82 * Math.pow(.5 + .5 * Math.sin(ph - Math.PI / 2), 2); d[i] = br * 3.4 * sw; } }
+      if (kind === "crickets") { const f = 4200 + ch * 160 + Math.random() * 200; let t = Math.floor(sr * Math.random() * .5); while (t < len) { const pulses = 3 + Math.floor(Math.random() * 3); for (let p = 0; p < pulses; p++) { const st = t + Math.floor(p * sr * .045), n = Math.floor(sr * .028); for (let k = 0; k < n && st + k < len; k++) d[st + k] += Math.sin(2 * Math.PI * f * k / sr) * .09 * Math.sin(Math.PI * k / n); } t += Math.floor(sr * (.55 + Math.random() * .5)); } }
+      if (kind === "chimes") { const notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5]; let t = Math.floor(sr * Math.random() * .6); while (t < len) { const f = notes[Math.floor(Math.random() * notes.length)], a = .07 + Math.random() * .06, n = Math.floor(sr * 3.5); for (let k = 0; k < n; k++) { const i2 = (t + k) % len, env = Math.exp(-k / (sr * .9)); d[i2] += (Math.sin(2 * Math.PI * f * k / sr) + .35 * Math.sin(2 * Math.PI * f * 2.76 * k / sr) * Math.exp(-k / (sr * .25))) * a * env; } t += Math.floor(sr * (.9 + Math.random() * 2.2)); } }
+      if (kind === "tap") { let t = Math.floor(sr * .2 * Math.random()); while (t < len) { const n = Math.floor(sr * .06), a = .25 + Math.random() * .35, f = 1400 + Math.random() * 900; for (let k = 0; k < n && t + k < len; k++) d[t + k] += Math.sin(2 * Math.PI * f * k / sr) * a * Math.exp(-k / (sr * .008)) + (Math.random() * 2 - 1) * a * .3 * Math.exp(-k / (sr * .003)); t += Math.floor(sr * (.18 + Math.random() * (Math.random() < .15 ? .9 : .32))); } }
+    }
+    return (bufs[kind] = b);
+  };
+  const GAIN = {rain: .32, fire: .5, tap: .45, brush: .5, pages: 1.2, waves: .55, crickets: 1.4, chimes: 1};
+  const drawUI = () => {
+    document.querySelectorAll(".sl-snd .ch").forEach(b => b.setAttribute("aria-pressed", sl.snd.includes(b.dataset.s)));
+    document.querySelectorAll(".sl-tm .ch").forEach(b => b.setAttribute("aria-pressed", +b.dataset.m === sl.min));
+    $("sltx").textContent = play ? "Stop sleep sounds" : "Start sleep sounds";
+    $("slbtn").querySelector("path").setAttribute("d", play ? "M7 7h10v10H7z" : "M8 5v14l11-7z");
+  };
+  const left = () => { if (!endT) return ""; const m = Math.max(0, Math.ceil((endT - Date.now()) / 6e4)); return m + (m === 1 ? " minute" : " minutes") + " left, then a gentle fade."; };
+  const stop = (soft) => {
+    if (!play) return; const p = play; play = null; endT = null; clearInterval(tickT);
+    p.g.gain.cancelScheduledValues(ac.currentTime); p.g.gain.setValueAtTime(p.g.gain.value, ac.currentTime); p.g.gain.linearRampToValueAtTime(0, ac.currentTime + (soft ? 60 : 1.2));
+    setTimeout(() => p.srcs.forEach(x => { try { x.stop(); } catch (err) {} }), (soft ? 61 : 1.4) * 1000);
+    $("slnote").textContent = soft ? "Fading out. Sleep well." : ""; drawUI();
+  };
+  const start = () => {
+    if (!ensure() || !sl.snd.length) { $("slnote").textContent = "Pick at least one sound first."; return; }
+    const g = ac.createGain(); g.gain.value = 0; g.connect(master);
+    const srcs = sl.snd.map(k => { const s2 = ac.createBufferSource(); s2.buffer = make(k); s2.loop = true; const kg = ac.createGain(); kg.gain.value = GAIN[k];
+      if (k === "rain") { const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 300; const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 5200; s2.connect(hp); hp.connect(lp); lp.connect(kg); }
+      else if (k === "fire") { const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200; s2.connect(lp); lp.connect(kg); }
+      else if (k === "tap") { const bp = ac.createBiquadFilter(); bp.type = "lowpass"; bp.frequency.value = 2600; s2.connect(bp); bp.connect(kg); }
+      else if (k === "waves") { const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900; s2.connect(lp); lp.connect(kg); }
+      else if (k === "brush" || k === "pages") { const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = k === "brush" ? 4500 : 7000; s2.connect(lp); lp.connect(kg); }
+      else s2.connect(kg);
+      kg.connect(g); s2.start(0, Math.random() * 4); return s2; });
+    g.gain.linearRampToValueAtTime(.9, ac.currentTime + 4);
+    play = {g, srcs}; endT = Date.now() + sl.min * 6e4;
+    tickT = setInterval(() => { if (endT && Date.now() >= endT - 6e4) { stop(true); } else $("slnote").textContent = left(); }, 15000);
+    $("slnote").textContent = left(); drawUI();
+  };
+  $("sleep").addEventListener("click", ev => {
+    const sb = ev.target.closest(".sl-snd .ch"), tb = ev.target.closest(".sl-tm .ch");
+    if (sb) { const k = sb.dataset.s; sl.snd = sl.snd.includes(k) ? sl.snd.filter(x => x !== k) : sl.snd.concat(k); save("sleep", sl); if (play) { stop(false); setTimeout(start, 50); } drawUI(); return; }
+    if (tb) { sl.min = +tb.dataset.m; save("sleep", sl); if (play) endT = Date.now() + sl.min * 6e4, $("slnote").textContent = left(); drawUI(); return; }
+    if (ev.target.closest("#slbtn")) { play ? stop(false) : start(); return; }
+    if (ev.target.closest("#whbtn")) { const au = $("whaud"); try { au.pause(); au.currentTime = 0; } catch (err) {} if (play) play.g.gain.setTargetAtTime(.25, ac.currentTime, .3); au.play().catch(() => {}); au.onended = () => { if (play) play.g.gain.setTargetAtTime(.9, ac.currentTime, .8); }; }
+  });
+  drawUI();
+}
+
+/* ---------- savings pots: goal, amount per two weeks, contributions ---------- */
+if ((C.pots || []).length && $("pots")) {
+  const CUR = C.currency || "₦", LOC = C.locale || "en-NG";
+  const money = n => CUR + Math.round(n).toLocaleString(LOC);
+  let pots = load("pots", {});
+  const st = p => Object.assign({target: p.target || 0, due: p.due || "", log: []}, pots[p.id] || {});
+  const dayMs = 864e5;
+  const plan = (p, o) => {
+    const saved = o.log.reduce((a, c) => a + c.amt, 0);
+    if (!o.target || !o.due) return {saved};
+    const [y, m, d] = o.due.split("-").map(Number); const due = new Date(y, m - 1, d);
+    const left = Math.max(0, o.target - saved), days = Math.ceil((due - today) / dayMs);
+    const fns = Math.max(1, Math.ceil(days / 14));
+    const per = left <= 0 ? 0 : Math.ceil(left / fns / 100) * 100;
+    const last = o.log.length ? new Date(o.log[o.log.length - 1].t) : null;
+    const next = last ? new Date(last.getFullYear(), last.getMonth(), last.getDate() + 14) : new Date(today);
+    return {saved, left, fns, per, due, days, next, pct: Math.min(100, saved / o.target * 100)};
+  };
+  const fmtD = d => d.toLocaleDateString(undefined, {weekday: "short", day: "numeric", month: "short"});
+  const draw = () => {
+    $("pots").innerHTML = C.pots.map(p => {
+      const o = st(p), r = plan(p, o), setup = !o.target || !o.due;
+      const recent = o.log.slice(-3).reverse().map(c => `<li><span>${fmtD(new Date(c.t))}</span><b>${money(c.amt)}</b></li>`).join("");
+      return `<div class="card pot" data-id="${e(p.id)}">
+        <div class="pot-h"><span class="gi">${svg(p.icon || "jar")}</span><div><h3>${e(p.name)}</h3><p class="pot-sub">${setup ? "Set the amount and date to get your plan" : `${money(o.target)} by ${r.due.toLocaleDateString(undefined, {day: "numeric", month: "long", year: "numeric"})}`}</p></div></div>
+        ${setup ? "" : `<div class="pot-bar"><i style="width:${r.pct.toFixed(1)}%"></i></div>
+        <div class="pot-nums"><span><b>${money(r.saved)}</b> saved</span><span>${r.left > 0 ? money(r.left) + " to go" : "Reached"}</span></div>
+        ${r.left > 0 ? `<div class="pot-plan"><b>${money(r.per)}</b><span>every two weeks, for the ${r.fns} ${r.fns === 1 ? "fortnight" : "fortnights"} left${r.next > today ? `. Next one: ${fmtD(r.next)}` : ". One is due now"}</span></div>` : `<p class="pot-done">You reached this goal. Well done.</p>`}`}
+        <form class="pot-add" ${setup ? "hidden" : ""}><label class="vh" for="amt-${e(p.id)}">Amount to add</label><input id="amt-${e(p.id)}" type="number" inputmode="numeric" min="1" step="1" placeholder="${setup ? "" : r.per ? String(r.per) : "Amount"}"><button class="btn" type="submit">Add</button></form>
+        ${recent ? `<ul class="pot-log">${recent}</ul>` : ""}
+        <button class="pot-edit" type="button">${setup ? "Set up this pot" : "Change amount or date"}</button>
+        <div class="pot-set" ${setup ? "" : "hidden"}>
+          <label>Goal amount (${CUR})<input class="pt" type="number" inputmode="numeric" min="1" step="1" value="${o.target || ""}"></label>
+          <label>Reach it by<input class="pd" type="date" value="${e(o.due)}"></label>
+          <label>Already saved (${CUR})<input class="ps" type="number" inputmode="numeric" min="0" step="1" value="" placeholder="${r.saved ? "Leave blank to keep " + money(r.saved) : "0"}"></label>
+          <button class="btn" type="button">Save</button>
+        </div>
+      </div>`;
+    }).join("");
+  };
+  $("pots").addEventListener("submit", ev => {
+    ev.preventDefault(); const card = ev.target.closest(".pot"), id = card.dataset.id, p = C.pots.find(x => x.id === id);
+    const v = Math.round(+card.querySelector(".pot-add input").value); if (!(v > 0)) return;
+    const o = st(p); o.log.push({t: Date.now(), amt: v}); pots[id] = o; save("pots", pots); chime("tick"); draw(); pop(document.querySelector(`.pot[data-id="${id}"] .pot-bar`));
+  });
+  $("pots").addEventListener("click", ev => {
+    const card = ev.target.closest(".pot"); if (!card) return;
+    if (ev.target.closest(".pot-edit")) { const s2 = card.querySelector(".pot-set"); s2.hidden = !s2.hidden; return; }
+    if (ev.target.closest(".pot-set .btn")) {
+      const id = card.dataset.id, p = C.pots.find(x => x.id === id), o = st(p);
+      const t = Math.round(+card.querySelector(".pt").value), d = card.querySelector(".pd").value, sv = card.querySelector(".ps").value;
+      if (t > 0) o.target = t; if (d) o.due = d;
+      if (sv !== "") { const n = Math.max(0, Math.round(+sv)); o.log = n ? [{t: Date.now(), amt: n, start: true}] : []; }
+      pots[id] = o; save("pots", pots); draw();
+    }
+  });
+  draw();
 }
 
 /* ---------- my data: back up and restore ---------- */
