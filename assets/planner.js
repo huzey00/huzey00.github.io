@@ -678,8 +678,8 @@ const drawCheck = () => {
   $("sea").innerHTML = SEA.map((x, i) => `<button class="lv" data-v="${i + 1}" aria-pressed="${c.calm === i + 1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="${x[1]}"/></svg>${x[0]}</button>`).join("");
   $("feels").innerHTML = FEELS.map(f => `<button class="ch" data-f="${f}" aria-pressed="${c.feel === f}">${f}</button>`).join("");
   if ($("resp")) $("resp").innerHTML = [["responded", "Paused, then responded"], ["reacted", "Reacted straight away"]].map(r => `<button class="ch" data-r="${r[0]}" aria-pressed="${c.resp === r[0]}">${r[1]}</button>`).join("");
-  const parts = [c.calm, c.feel, C.respond ? c.resp : 1].filter(Boolean).length;
-  $("cisaved").textContent = parts === 3 ? "Today's check-in is saved. See you tomorrow." : parts ? "Saved so far. Finish the rest whenever you like." : "";
+  const need = C.respond ? 3 : 2, parts = [c.calm, c.feel, C.respond ? c.resp : 0].filter(Boolean).length;
+  $("cisaved").textContent = parts === need ? "Today's check-in is saved. See you tomorrow." : parts ? "Saved so far. Finish the rest whenever you like." : "";
   const wk = daysBack(7).map(d => (ci[key(d)] || {}).calm).filter(Boolean);
   $("peacewk").textContent = wk.length ? (wk.reduce((a, b) => a + b, 0) / wk.length).toFixed(1) : "–";
 };
