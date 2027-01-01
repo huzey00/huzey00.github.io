@@ -1,2 +1,32 @@
-# planners
-Personal 2027 planner pages
+# 2027 planners
+
+One page per friend, built from the answers they gave in the "Your 2027 Planner" Google Form.
+
+- `assets/planner.css` and `assets/planner.js` are shared by every new page. Change them once and every page built from the template changes.
+- `_template/index.html` is the blank page. Each friend gets a copy with their own settings block.
+- `lacey-a69e7c9623/` is Frema's page. It was made before the template and stays exactly as it is, as a single file.
+
+## Making a new friend's page
+
+1. Pick a hard-to-guess folder name: their short name, a dash and 10 random letters or digits, for example `zabe-4f9c2e71ab`.
+2. Copy `_template/index.html` into that folder as `index.html`.
+3. Edit the `window.PLANNER = { ... }` block near the top, using their form answers:
+   - `name`: what they want to be called. `word`: their word for 2027.
+   - `slug` and `storageKey`: their short name, and their short name plus `27:`. The key must be different for every friend, or two pages opened on one phone would share ticks.
+   - `colors`: from their favourite colours and light or dark choice. Keep light text on dark grounds, or the reverse, so it stays readable.
+   - `habits`: the habits they ticked, each as `[name, short line, icon]`.
+   - `goals`: each goal with a tracker. `calm`, `letgo` and `respond` come from the daily check-in. `months` gives a tap for each month they worked on it, which suits goals like travel or money.
+   - `focus`: the life areas they said matter most, rated each month.
+   - Switch cards on or off with `respond`, `letGo` and `savings`. Use `verse: "none"` to hide the daily verse, or give `quotes` instead.
+   - `fixedDates`: dates to count down to. Leave birthdays off: each friend adds their own on the page, and it stays on their phone.
+   - `photos`: optional. Put the image files in their folder and list them. Use places and things, not photos of people, because the page is open to anyone with the link.
+4. Change the `<title>` and `apple-mobile-web-app-title` lines to their name.
+5. Push to `main`. Their page is then at `https://huzey00.github.io/planners/<folder>/` once GitHub Pages is switched on.
+
+## Privacy
+
+The page holds no private details. Everything a friend ticks or types stays in their own browser. `robots.txt` and a `noindex` tag keep the pages out of search engines. The project's file list is public once the repository is, so anyone who opens it on GitHub can see the folder names.
+
+## Design rules
+
+Follow the Unvibe house rules already used here: flat colours, no gradients, gold or the friend's accent only for done states and the main button, taps at least 44px, quiet motion, and readable contrast.

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07060d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My 2027">
+<meta name="robots" content="noindex, nofollow">
+<title>My 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230c0a10%22/%3E%3Ccircle cx=%2232%22 cy=%2230%22 r=%2216%22 fill=%22%23d9b662%22/%3E%3Cpath d=%22M12 48h40M18 54h28%22 stroke=%22%23d9b662%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/planner.css">
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============ FILL THIS IN FOR EACH FRIEND (see README.md) ============ */
+window.PLANNER = {
+  name: "FRIEND'S NAME",            // what they want to be called
+  word: "Growth",                   // their word for 2027
+  slug: "friend",                   // short, lower case, used in file names
+  storageKey: "friend27:",          // must be different for every friend
+
+  // Colours from their answers. Keep text readable: light text on dark grounds.
+  colors: {bg: "#0c0a10", surface: "#16121d", raised: "#1e1827", plum: "#2a1842", accent: "#d9b662", "accent-ink": "#1b1208", outline: "#7d6f90"},
+
+  // Habits they picked. Icons: pray, moon, coin, phone, run, leaf, heart, wave, brief, jar, spark
+  habits: [["Exercise", "Move your body", "run"], ["Read", "A few pages count", "leaf"], ["Save a little", "Anything counts", "coin"]],
+
+  // Goals turned into trackers. track: "calm" (daily calm score), "letgo" (let it go notes),
+  // "respond" (paused or reacted), "months" (a tap for each month they worked on it)
+  goals: [{title: "Financial stability", icon: "coin", track: "months"}, {title: "Travel", icon: "spark", track: "months"}],
+  goalsLead: "Tap the month each time you work on a goal.",
+
+  // Life areas they said matter most; rated each month
+  focus: [["Health and fitness", "run"], ["Work and career", "brief"]],
+
+  respond: false,                   // show "did you pause or react?" in the check-in
+  letGo: false,                     // show the Let it go card
+  savings: true,                    // show the Save a little card
+  verse: "kjv",                     // "kjv" for Bible verses, "none" to hide; or give quotes below
+  quotes: [],                       // optional: [["Quote text", "Who said it"], ...] public domain or original only
+  verseHabit: null,                 // habit number (from 0) that "I read it today" ticks, or null
+  calmDone: "Well done",
+  feelings: ["Happy", "Grateful", "Calm", "Tired", "Stressed", "Anxious", "Sad", "Excited"],
+  fixedDates: [["Valentine's Day", "2027-02-14"], ["Halfway through 2027", "2027-07-02"], ["Christmas Day", "2027-12-25"], ["New Year's Eve", "2027-12-31"]],
+  photos: []                        // optional: [{src: "beach.jpg", alt: "A beach at sunset", caption: "Cape Coast"}]
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script src="../assets/planner.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#dname,#ddate').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
