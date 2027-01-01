@@ -4,11 +4,11 @@ One page per friend, built from the answers they gave in the "Your 2027 Planner"
 
 - `assets/planner.css` and `assets/planner.js` are shared by every new page. Change them once and every page built from the template changes.
 - `_template/index.html` is the blank page. Each friend gets a copy with their own settings block.
-- `lacey-a69e7c9623/` is Frema's page. It was made before the template and stays exactly as it is, as a single file.
+- `lacey/` is Frema's page. It was made before the template and stays exactly as it is, as a single file.
 
 ## Making a new friend's page
 
-1. Pick a hard-to-guess folder name: their short name, a dash and 10 random letters or digits, for example `zabe-4f9c2e71ab`.
+1. Name the folder with their first name (or the name they go by) in lower case, for example `grace`. If two friends share a name, add a letter, like `grace-a`.
 2. Copy `_template/index.html` into that folder as `index.html`.
 3. Edit the `window.PLANNER = { ... }` block near the top, using their form answers:
    - `name`: what they want to be called. `word`: their word for 2027.
