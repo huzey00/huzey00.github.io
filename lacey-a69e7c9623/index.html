@@ -140,7 +140,9 @@ main{max-width:1040px;margin:0 auto;padding:0 16px 16px}
 .song:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 
 /* calm */
-.calm{display:grid;justify-items:center;text-align:center;gap:12px;padding:28px 22px}
+.calm{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:28px 22px}
+.calm>*{margin-left:auto;margin-right:auto}
+.calm .head{width:100%}
 .orb{position:relative;width:200px;height:200px;margin-top:20px;display:grid;place-items:center}
 .orb .halo{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(217,182,98,.35)}
 .orb .halo.b{inset:-14px;opacity:.55}.orb .halo.c{inset:-28px;opacity:.3}
@@ -148,8 +150,10 @@ main{max-width:1040px;margin:0 auto;padding:0 16px 16px}
 .orb.big .moon{transform:scale(1)}
 .ph{margin-top:16px;font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--text);min-height:1.2em}
 .calm .sm{font-size:16px;color:var(--text-muted);max-width:32ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:500;font-size:16px}
-.btn:hover{background:#e6c878}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--outline);background:var(--plum);color:var(--text);font-weight:500;font-size:16px}
+.btn:hover{background:#36205a;border-color:var(--text-muted)}
+.btn.done{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.done:hover{background:#e6c878}
 .btn.ghost{background:transparent;color:var(--text);border-color:var(--outline)}
 .btn.ghost:hover{border-color:var(--text-muted);background:transparent}
 .btn svg{width:18px;height:18px}
@@ -444,8 +448,7 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
             <defs><clipPath id="jc"><path d="M22 30h52c6 0 10 5 10 11v62c0 8-6 13-13 13H25c-7 0-13-5-13-13V41c0-6 4-11 10-11z"/></clipPath>
             </defs>
             <rect x="26" y="12" width="44" height="14" rx="4" fill="#2a1842" stroke="#7d6f90"/>
-            <g clip-path="url(#jc)"><rect id="jfill" x="0" y="116" width="96" height="0" fill="#d9b662"/>
-              <g fill="#fbf1cf" opacity=".5"><circle cx="34" cy="104" r="5"/><circle cx="56" cy="98" r="5"/><circle cx="46" cy="108" r="5"/></g></g>
+            <g clip-path="url(#jc)"><rect id="jfill" x="0" y="116" width="96" height="0" fill="#d9b662"/></g>
             <path d="M22 30h52c6 0 10 5 10 11v62c0 8-6 13-13 13H25c-7 0-13-5-13-13V41c0-6 4-11 10-11z" fill="none" stroke="#b3a9bf" stroke-width="1.6"/>
             <path d="M24 44v50" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>
           </svg>
@@ -789,7 +792,7 @@ const drawWeeks = () => {
   const on = wk.includes(thisWeek);
   $("savewk").setAttribute("aria-pressed", on);
   $("savewk").textContent = on ? "Saved this week. Tap to undo" : "I put something aside this week";
-  $("savewk").classList.toggle("ghost", on);
+  $("savewk").classList.toggle("done", on);
   const f = Math.min(1, wk.length / 52), hgt = 86 * f;
   if (A && drawWeeks.ran) A({targets: "#jfill", y: 116 - hgt, height: hgt, duration: 400, easing: "easeOutCubic"});
   else { $("jfill").setAttribute("y", 116 - hgt); $("jfill").setAttribute("height", hgt); }
