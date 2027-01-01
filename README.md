@@ -20,6 +20,7 @@ One page per friend, built from the answers they gave in the "Your 2027 Planner"
    - Switch cards on or off with `respond`, `letGo` and `savings`. Use `verse: "none"` to hide the daily verse, or give `quotes` instead.
    - `fixedDates`: dates to count down to. Leave birthdays off: each friend adds their own on the page, and it stays on their phone.
    - `photos`: optional. Put the image files in their folder and list them. Use places and things, not photos of people, because the page is open to anyone with the link.
+     They show as polaroids on the Vision tab, before one drawn polaroid for their word, each goal and each focus area. The friend can also add their own photos there; those stay on their phone and never go online.
 4. Change the `<title>` and `apple-mobile-web-app-title` lines to their name.
 5. Push to `main`. Their page is then at `https://huzey00.github.io/planners/<folder>/` once GitHub Pages is switched on.
 
@@ -30,3 +31,7 @@ The page holds no private details. Everything a friend ticks or types stays in t
 ## Design rules
 
 Follow the Unvibe house rules already used here: flat colours, no gradients, gold or the friend's accent only for done states and the main button, taps at least 44px, quiet motion, and readable contrast.
+
+## Layout
+
+Every page opens like an app: a greeting header over the night-ocean scene, then four tabs (Today, Progress, Savings, Vision). Tabs sit in a bar at the bottom on a phone and in a side menu on a laptop. Setting `savings: false` removes the Savings tab.

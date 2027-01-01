@@ -5,7 +5,21 @@ const C = Object.assign({respond: true, letGo: true, savings: true, verse: "kjv"
 const e = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const root = document.documentElement.style;
 Object.entries(C.colors || {}).forEach(([k, v]) => root.setProperty("--" + k, v));
-document.getElementById("app").outerHTML = `<header class="hero">
+const TABICON = {
+  today: '<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/>',
+  progress: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  savings: '<path d="M7 7h10l1.5 3v8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-8z"/><path d="M8 4h8v3H8z"/><path d="M12 12v4"/>',
+  vision: '<rect x="3" y="5" width="13" height="14" rx="1.5" transform="rotate(-6 9.5 12)"/><rect x="9" y="4" width="12" height="14" rx="1.5" transform="rotate(6 15 11)"/>'
+};
+const TABS = [["today", "Today"], ["progress", "Progress"]].concat(C.savings ? [["savings", "Savings"]] : [], [["vision", "Vision"]]);
+const NAV = `<nav class="tabs" role="tablist" aria-label="Sections" style="grid-template-columns:repeat(${TABS.length},minmax(0,1fr))">
+  <div class="brand"><b>2027</b><span>${e(C.name)}</span></div>
+${TABS.map(([k, n]) => `  <button class="tab" role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${k === "today"}" data-tab="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${TABICON[k]}</svg><span>${n}</span></button>`).join("\n")}
+</nav>`;
+document.getElementById("app").outerHTML = `<div class="app">
+${NAV}
+<div class="content">
+<header class="hero">
   <svg class="scene" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
@@ -61,18 +75,19 @@ document.getElementById("app").outerHTML = `<header class="hero">
   </div>
 
   <div class="title">
-    <h1 class="name">${e(C.name)}'s 2027</h1>
+    <h1 class="name"><span id="greet">Hello</span>, ${e(C.name)}</h1>
     <p class="peace">${e(C.word)}</p>
-    <p class="sub">Your word for the year</p>
-    <div class="stats">
+    <p class="sub">Your word for 2027</p>
+  </div>
+</header>
+<div class="stats">
       <div><b id="left">0</b><span>days left</span></div>
       <div><b id="streak">0</b><span>day streak</span></div>
       <div><b id="peacewk">–</b><span>calm this week</span></div>
     </div>
-  </div>
-</header>
 
 <main>
+<div class="panel" id="p-today" role="tabpanel" aria-label="Today">
 
 ${C.verse === "none" ? "" : `  <section class="sec" aria-label="Verse for today">
     <div class="card verse">
@@ -137,6 +152,8 @@ ${C.letGo ? `      <div class="card letgo" id="letgo">
     </div>
   </section>
 
+</div>
+<div class="panel" id="p-progress" role="tabpanel" aria-label="Progress" hidden>
   <section class="sec">
     <div class="head" style="display:block"><h2>My 2027 goals</h2><p class="lead">${e(C.goalsLead || "These fill in as you check in each day.")}</p></div>
     <div class="goals" id="goals"></div>
@@ -145,13 +162,10 @@ ${C.letGo ? `      <div class="card letgo" id="letgo">
     <div class="rates" id="rates"></div>
   </section>
 
-  ${(C.photos || []).length ? `<section class="sec">
-    <div class="head"><h2>My vision board</h2></div>
-    <div class="board">${C.photos.map(p => `<figure><img src="${e(p.src)}" alt="${e(p.alt || "")}" loading="lazy" width="600" height="750">${p.caption ? `<figcaption>${e(p.caption)}</figcaption>` : ""}</figure>`).join("")}</div>
-  </section>` : ""}
+
 
   <section class="sec">
-    <div class="two">
+    <div class="head"><h2>This month</h2><small>Habits, day by day</small></div>
       <div class="card">
         <div class="mhead">
           <button class="arrow" id="prev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -161,26 +175,6 @@ ${C.letGo ? `      <div class="card letgo" id="letgo">
         <div class="cal" id="cal"></div>
         <div class="legend"><span>Fewer</span><i class="day l1" style="aspect-ratio:auto"></i><i class="day l2" style="aspect-ratio:auto"></i><i class="day l3" style="aspect-ratio:auto"></i><span>All habits done</span></div>
       </div>
-
-${C.savings ? `      <div class="card">
-        <div class="head" style="margin-bottom:14px"><h2 style="font-size:32px">Save a little</h2></div>
-        <div class="jarrow">
-          <svg class="jar" viewBox="0 0 96 120" aria-hidden="true">
-            <defs><clipPath id="jc"><path d="M22 30h52c6 0 10 5 10 11v62c0 8-6 13-13 13H25c-7 0-13-5-13-13V41c0-6 4-11 10-11z"/></clipPath>
-            </defs>
-            <rect x="26" y="12" width="44" height="14" rx="4" fill="#2a1842" stroke="#7d6f90"/>
-            <g clip-path="url(#jc)"><rect id="jfill" x="0" y="116" width="96" height="0" fill="#d9b662"/>
-              <g fill="#fbf1cf" opacity=".5"><circle cx="34" cy="104" r="5"/><circle cx="56" cy="98" r="5"/><circle cx="46" cy="108" r="5"/></g></g>
-            <path d="M22 30h52c6 0 10 5 10 11v62c0 8-6 13-13 13H25c-7 0-13-5-13-13V41c0-6 4-11 10-11z" fill="none" stroke="#b3a9bf" stroke-width="1.6"/>
-            <path d="M24 44v50" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-          <div><p class="big" id="wcount">0</p><p id="wsub">weeks with something put aside, out of 52</p></div>
-        </div>
-        <button class="btn savebtn" id="savewk" aria-pressed="false">I put something aside this week</button>
-        <div class="weeks" id="weeks" aria-label="Weeks of 2027"></div>
-        <p class="hint">One dot for each week of 2027. Amounts stay private, in your head.</p>
-      </div>
-`: ""}    </div>
   </section>
 
   <section class="sec">
@@ -193,6 +187,38 @@ ${C.savings ? `      <div class="card">
         <ul class="tracks" id="tracks"></ul>
       </div>
     </div>
+  </section>
+
+</div>
+${C.savings ? `<div class="panel" id="p-savings" role="tabpanel" aria-label="Savings" hidden>
+  <section class="sec">
+    <div class="head" style="display:block"><h2>Savings</h2><p class="lead">Tick a week whenever you put something aside. The jar fills as the year goes on.</p></div>
+    <div class="savewrap">
+      <div class="card">
+        <div class="head" style="margin-bottom:14px"><h2 style="font-size:32px">My jar</h2></div>
+        <div class="jarrow">
+          <svg class="jar" viewBox="0 0 96 120" aria-hidden="true">
+            <defs><clipPath id="jc"><path d="M22 30h52c6 0 10 5 10 11v62c0 8-6 13-13 13H25c-7 0-13-5-13-13V41c0-6 4-11 10-11z"/></clipPath>
+            </defs>
+            <rect x="26" y="12" width="44" height="14" rx="4" fill="#2a1842" stroke="#7d6f90"/>
+            <g clip-path="url(#jc)"><rect id="jfill" x="0" y="116" width="96" height="0" fill="#d9b662"/></g>
+            <path d="M22 30h52c6 0 10 5 10 11v62c0 8-6 13-13 13H25c-7 0-13-5-13-13V41c0-6 4-11 10-11z" fill="none" stroke="#b3a9bf" stroke-width="1.6"/>
+            <path d="M24 44v50" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div><p class="big" id="wcount">0</p><p id="wsub">weeks with something put aside, out of 52</p></div>
+        </div>
+        <button class="btn savebtn" id="savewk" aria-pressed="false">I put something aside this week</button>
+        <div class="weeks" id="weeks" aria-label="Weeks of 2027"></div>
+        <p class="hint">One dot for each week of 2027. Amounts stay private, in your head.</p>
+      </div>
+    </div>
+  </section>
+</div>` : ""}
+<div class="panel" id="p-vision" role="tabpanel" aria-label="Vision" hidden>
+  <section class="sec">
+    <div class="head" style="display:block"><h2>Vision board</h2><p class="lead">What 2027 looks like for you. Add your own photos too; they stay on this phone.</p></div>
+    <div class="board" id="board"></div>
+    <input type="file" id="vpick" accept="image/*" hidden>
   </section>
 
   <section class="sec">
@@ -219,13 +245,16 @@ ${C.savings ? `      <div class="card">
     </div>
   </section>
 
+</div>
 </main>
 
 <footer>
   <div class="orn"><i></i></div>
   <p class="serif">Made for you, with love</p>
   <p>Everything you tick or type here stays on this phone.<br>Add this page to your Home Screen to open it like an app.</p>
-</footer>`;
+</footer>
+</div>
+</div>`;
 const K = C.storageKey;
 const load = (k, d) => { try { const v = localStorage.getItem(K + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
 const save = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch (e) {} };
@@ -527,7 +556,7 @@ const drawWeeks = () => {
   const on = wk.includes(thisWeek);
   $("savewk").setAttribute("aria-pressed", on);
   $("savewk").textContent = on ? "Saved this week. Tap to undo" : "I put something aside this week";
-  $("savewk").classList.toggle("ghost", on);
+  $("savewk").classList.toggle("done", on);
   const f = Math.min(1, wk.length / 52), hgt = 86 * f;
   if (A && drawWeeks.ran) A({targets: "#jfill", y: 116 - hgt, height: hgt, duration: 400, easing: "easeOutCubic"});
   else { $("jfill").setAttribute("y", 116 - hgt); $("jfill").setAttribute("height", hgt); }
@@ -704,6 +733,57 @@ $("ics").addEventListener("click", async () => {
 });
 
 /* ---------- arrival ---------- */
+/* ---------- tabs ---------- */
+{
+  const tabs = [...document.querySelectorAll(".tab")];
+  const show = (k, focus) => {
+    tabs.forEach(t => { const on = t.dataset.tab === k; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; $("p-" + t.dataset.tab).hidden = !on; if (on && focus) t.focus(); });
+    try { localStorage.setItem(K + "tab", k); } catch (err) {}
+    if (A) A({targets: "#p-" + k + " .sec", opacity: [0, 1], translateY: [8, 0], duration: 260, delay: A.stagger(60), easing: "easeOutCubic"});
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(t.dataset.tab); if (matchMedia("(max-width: 959px)").matches) document.querySelector("main").scrollIntoView({block: "start"}); });
+    t.addEventListener("keydown", ev => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[ev.key]; if (d) { ev.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].dataset.tab, true); } });
+  });
+  let last = null; try { last = localStorage.getItem(K + "tab"); } catch (err) {}
+  tabs.forEach(t => { t.tabIndex = t.getAttribute("aria-selected") === "true" ? 0 : -1; });
+  if (last && $("p-" + last) && last !== "today") show(last);
+}
+
+/* ---------- greeting ---------- */
+{ const h = new Date().getHours(); $("greet").textContent = h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : h < 22 ? "Good evening" : "Good night"; }
+
+/* ---------- vision board: their word, goals and focus areas as polaroids, plus their own photos ---------- */
+{
+  const art = n => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="var(--surface)"/><circle cx="50" cy="48" r="30" fill="var(--accent)" opacity=".1"/><g transform="translate(26 24) scale(2)" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${ICON[n] || ICON.spark}</g></svg>`;
+  const CARDS = [["moon", C.word + ", all year"]].concat((C.goals || []).map(g => [g.icon, g.title || GOALS_DEFAULT_TITLE[g.track] || ""]), (C.focus || []).map(f => [f[1], f[0]]));
+  const tilt = i => [-3, 2.5, -1.5, 3, -2.5, 1.5, -2, 2][i % 8] + "deg";
+  let photos = [];
+  const db = new Promise(res => { try { const r = indexedDB.open(K.replace(/:$/, "") + "-vision", 1); r.onupgradeneeded = () => r.result.createObjectStore("photos", {keyPath: "id"}); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (err) { res(null); } });
+  const tx = async (mode, fn) => { const d = await db; if (!d) return null; return new Promise(res => { const t = d.transaction("photos", mode); const out = fn(t.objectStore("photos")); t.oncomplete = () => res(out && out.result); t.onerror = () => res(null); }); };
+  const draw = () => {
+    let n = 0, h = "";
+    h += (C.photos || []).map(p => `<figure class="pol" style="--r:${tilt(n++)}"><div class="ph2"><img src="${e(p.src)}" alt="${e(p.alt || "")}" loading="lazy"></div><p>${e(p.caption || "")}&nbsp;</p></figure>`).join("");
+    h += CARDS.map(c => `<figure class="pol" style="--r:${tilt(n++)}"><div class="ph2">${art(c[0])}</div><p>${e(c[1])}</p></figure>`).join("");
+    h += photos.map(ph => `<figure class="pol" style="--r:${tilt(n++)}"><div class="ph2"><img src="${ph.url}" alt="A photo you added"></div><p>&nbsp;</p><button class="rm" data-id="${ph.id}" aria-label="Remove this photo"><i>&times;</i></button></figure>`).join("");
+    h += `<button class="pol add" id="vadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add a photo</button>`;
+    $("board").innerHTML = h;
+  };
+  const loadPhotos = async () => {
+    const all = await tx("readonly", st => st.getAll()) || [];
+    photos.forEach(p => URL.revokeObjectURL(p.url));
+    photos = all.sort((a, b) => a.id - b.id).map(p => ({id: p.id, url: URL.createObjectURL(p.blob)}));
+    draw();
+  };
+  const shrink = file => new Promise(res => { const img = new Image(), u = URL.createObjectURL(file); img.onload = () => { const m = 900, sc = Math.min(1, m / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => res(b), "image/jpeg", .82); }; img.onerror = () => { URL.revokeObjectURL(u); res(null); }; img.src = u; });
+  $("board").addEventListener("click", async ev => {
+    const rm = ev.target.closest(".rm"); if (rm) { await tx("readwrite", st => st.delete(+rm.dataset.id)); loadPhotos(); return; }
+    if (ev.target.closest("#vadd")) $("vpick").click();
+  });
+  $("vpick").addEventListener("change", async () => { const f = $("vpick").files[0]; $("vpick").value = ""; if (!f) return; const b = await shrink(f); if (b) { await tx("readwrite", st => st.put({id: Date.now(), blob: b})); loadPhotos(); } });
+  draw(); loadPhotos();
+}
+
 if (A) {
   A.timeline({easing: "easeOutCubic", duration: 380})
     .add({targets: ".name, .peace, .sub", opacity: [0, 1], translateY: [12, 0], delay: A.stagger(90)})
