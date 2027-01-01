@@ -268,6 +268,16 @@ main{max-width:1040px;margin:0 auto;padding:0 16px 16px}
 footer{text-align:center;padding:64px 16px calc(48px + env(safe-area-inset-bottom));color:var(--text-faint);font-size:15px}
 footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
 
+/* tap-to-play clip on the moon and the word Peace */
+.scene{pointer-events:none}.scene .clipbtn{pointer-events:auto;cursor:pointer;outline:none}
+.clipglow{opacity:0;transition:opacity .3s var(--ease)}
+.clipbtn.playing .clipglow{opacity:.28}
+.clipring{opacity:0}
+.clipbtn:focus-visible .clipring{opacity:.9}
+.clipword{cursor:pointer;display:inline-block;padding-right:.08em;transition:text-shadow .3s var(--ease)}
+.clipword.playing{text-shadow:0 0 28px rgba(217,182,98,.55)}
+.clipword:focus-visible{outline:2px solid var(--text);outline-offset:6px;border-radius:var(--r1)}
+
 /* numbers: Jost's lining figures read cleanly at size */
 .stats b,.pring b,.metric b,.big3 b,.tally b,.jarrow .big,.dt .dd b,.dt .n b{font-family:Jost,system-ui,sans-serif;font-weight:400;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
 .stats b{font-size:28px}.metric b{font-size:44px}.tally b{font-size:40px}.jarrow .big{font-size:46px}.big3 b{font-size:28px}.dt .n b{font-size:24px}.dt .dd b{font-size:22px}.pring b{font-size:22px}
@@ -290,7 +300,7 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
 <body>
 
 <header class="hero">
-  <svg class="scene" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg class="scene" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
     <defs>
       <filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
     </defs>
@@ -301,8 +311,13 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
     <rect y="480" width="1200" height="40" fill="#25153b"/>
     <g id="stars"></g>
     <g fill="#f1dc9c"><circle cx="700" cy="250" r="150" opacity=".035"/><circle cx="700" cy="250" r="108" opacity=".05"/><circle cx="700" cy="250" r="76" opacity=".07"/></g>
-    <circle cx="700" cy="250" r="52" fill="#efd99a"/>
-    <g fill="#c9a55a" opacity=".16"><circle cx="684" cy="238" r="9"/><circle cx="716" cy="266" r="6"/><circle cx="708" cy="232" r="4"/><circle cx="688" cy="270" r="4.5"/></g>
+    <g id="moonbtn" class="clipbtn" role="button" tabindex="0" aria-label="Play La Peace">
+      <circle class="clipglow" cx="700" cy="250" r="70" fill="#d9b662"/>
+      <circle cx="700" cy="250" r="52" fill="#efd99a"/>
+      <g fill="#c9a55a" opacity=".16"><circle cx="684" cy="238" r="9"/><circle cx="716" cy="266" r="6"/><circle cx="708" cy="232" r="4"/><circle cx="688" cy="270" r="4.5"/></g>
+      <circle class="clipring" cx="700" cy="250" r="62" fill="none" stroke="#f4efe6" stroke-width="3"/>
+      <circle cx="700" cy="250" r="66" fill="transparent"/>
+    </g>
     <g fill="#9b7dbd" opacity=".3" filter="url(#soft)">
       <g class="drift s"><ellipse cx="540" cy="300" rx="140" ry="11"/><ellipse cx="600" cy="292" rx="70" ry="9"/></g>
       <g class="drift"><ellipse cx="830" cy="334" rx="110" ry="8"/><ellipse cx="790" cy="328" rx="50" ry="7"/></g>
@@ -346,7 +361,8 @@ footer .serif{font-size:26px;color:var(--text-muted);margin:16px 0 6px}
 
   <div class="title">
     <h1 class="name">Lacey's 2027</h1>
-    <p class="peace">Peace</p>
+    <p class="peace clipword" id="peacebtn" role="button" tabindex="0" aria-label="Peace. Tap to play La Peace">Peace</p>
+    <audio id="lapeace" src="audio/la-peace.mp3" preload="auto"></audio>
     <p class="sub">Your word for the year</p>
     <div class="stats">
       <div><b id="left">0</b><span>days left</span></div>
@@ -614,6 +630,28 @@ $("sound").addEventListener("click", () => {
 if (soundOn) {
   const wake = () => { if (soundOn) startOcean(); removeEventListener("pointerdown", wake); };
   addEventListener("pointerdown", wake);
+}
+
+/* ---------- La Peace clip: moon and "Peace" ---------- */
+{
+  const clip = $("lapeace"), taps = [$("moonbtn"), $("peacebtn")];
+  let ducked = false;
+  const mark = on => taps.forEach(t => t.classList.toggle("playing", on));
+  const duck = () => { if (ocean && ac && !ducked) { ducked = true; ocean.g.gain.cancelScheduledValues(ac.currentTime); ocean.g.gain.setValueAtTime(ocean.g.gain.value, ac.currentTime); ocean.g.gain.linearRampToValueAtTime(0, ac.currentTime + .15); } };
+  const unduck = () => { mark(false); if (ducked && ocean && ac) { ocean.g.gain.cancelScheduledValues(ac.currentTime); ocean.g.gain.setValueAtTime(0, ac.currentTime); ocean.g.gain.linearRampToValueAtTime(.55, ac.currentTime + 1.2); } ducked = false; };
+  const play = () => {
+    try { clip.pause(); clip.currentTime = 0; } catch (err) {}
+    duck(); mark(true);
+    const p = clip.play();
+    if (p && p.catch) p.catch(() => unduck());
+  };
+  $("sound").addEventListener("click", () => { if (!clip.paused && !clip.ended) { ducked = false; duck(); } });
+  clip.addEventListener("ended", unduck);
+  clip.addEventListener("error", unduck);
+  taps.forEach(t => {
+    t.addEventListener("click", play);
+    t.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); play(); } });
+  });
 }
 
 /* ---------- stars ---------- */
